@@ -26,15 +26,19 @@ in {
       # This worker was killed in the Darwin sandbox; the Linux sandbox can run it.
       # Vitest project configuration overrides CLI --exclude arguments.
       ./opencode_model_router/nix_sandbox_test_exclusions.patch
-      # /bin/ps is absent in the Linux sandbox; inject the Nix binary into the real-process test.
+      # Linux needs the Nix ps; Darwin needs BSD-compatible identity columns from /bin/ps.
       (prev.replaceVars ./opencode_model_router/nix_sandbox_ps.patch {
         ps =
           if prev.stdenv.hostPlatform.isLinux
           then prev.lib.getExe' prev.procps "ps"
           else "/bin/ps";
       })
+      # Keep exact executor-home denies on both case-sensitive and case-folding volumes.
+      ./opencode_model_router/case_folding_test_assertions.patch
       # The branch restart test needs a Git checkout, but the fetched source is an archive.
       ./opencode_model_router/nix_sandbox_restart.patch
+      # A closed Git is not proof its fsmonitor hook exited; verify before retiring the cleanup record.
+      ./opencode_model_router/exited_hook_cleanup.patch
     ];
 
     npmDepsHash = hash-npm-deps;
@@ -49,6 +53,8 @@ in {
       export TMPDIR="$(cd -P "$tmpdir" && pwd)"
       export npm_config_cache="$TMPDIR/npm-cache"
       mkdir -p "$npm_config_cache"
+      # Retain the capability guard for builders whose host-dependency allowlist still denies /bin/ps.
+      export OMR_NIX_BUILD=1
 
       export GIT_AUTHOR_NAME="nix builder"
       export GIT_AUTHOR_EMAIL="builder@nix.localhost"
@@ -70,6 +76,7 @@ in {
     nativeCheckInputs = with prev; [
       git
       nodejs
+      # exec.test.ts uses ps from PATH to check inherited scheduling priority.
       procps
     ];
     passthru.plugin = "${final.opencode-model-router}/lib/node_modules/opencode-model-router";
