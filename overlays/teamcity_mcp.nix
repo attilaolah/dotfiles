@@ -1,5 +1,5 @@
 final: prev: let
-  github-tags = ["Daghis/teamcity-mcp" "2.12.16"]; # extractVersion=^teamcity-mcp-v(?<version>.*)$
+  github-tags = ["Daghis/teamcity-mcp" "2.16.1"]; # extractVersion=^teamcity-mcp-v(?<version>.*)$
   hash-src = "sha256-HvnXlj8/Qy0eoAlx+X06L4HUWYyf5VLMEBzBRsbdvIY=";
   hash-npm-deps = "sha256-M+CzRhfVSzE575fTxRQcSMZEzbJHwOiUPXOOS7vvadU=";
   version = builtins.elemAt github-tags 1;
