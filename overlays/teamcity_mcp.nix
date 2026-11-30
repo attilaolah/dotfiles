@@ -1,7 +1,7 @@
 final: prev: let
   github-tags = ["Daghis/teamcity-mcp" "2.16.1"]; # extractVersion=^teamcity-mcp-v(?<version>.*)$
-  hash-src = "sha256-HvnXlj8/Qy0eoAlx+X06L4HUWYyf5VLMEBzBRsbdvIY=";
-  hash-npm-deps = "sha256-M+CzRhfVSzE575fTxRQcSMZEzbJHwOiUPXOOS7vvadU=";
+  hash-src = "sha256-gJb2FYr4YjaVf0gOg9K5BLQk4CehMxRBuME/ZkGV81g=";
+  hash-npm-deps = "sha256-mM9Na2tD3ZzetIsbojelNTHLmxlSKIZ07KWngVJr9RE=";
   version = builtins.elemAt github-tags 1;
 in {
   teamcity-mcp = prev.buildNpmPackage {
