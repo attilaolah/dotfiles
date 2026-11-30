@@ -23,21 +23,28 @@ in {
     };
 
     patches = [
-      # Fresh processes cannot coordinate this wall-clock stale-lock assertion reliably under the Nix build sandbox.
-      ./opencode_model_router/slot_qa_1_4_21.patch
-      # The extra exclusions are sandbox-specific: Vitest's exec-branches worker exits SIGKILL in the Nix sandbox,
-      # while the restart fixture assumes the fetched source is a Git worktree (Nix fetches a source archive without
-      # .git). They must live in the Vitest project configuration because that overrides CLI --exclude arguments.
+      # This worker was killed in the Darwin sandbox; the Linux sandbox can run it.
+      # Vitest project configuration overrides CLI --exclude arguments.
       ./opencode_model_router/nix_sandbox_test_exclusions.patch
+      # /bin/ps is absent in the Linux sandbox; inject the Nix binary into the real-process test.
+      (prev.replaceVars ./opencode_model_router/nix_sandbox_ps.patch {
+        ps =
+          if prev.stdenv.hostPlatform.isLinux
+          then prev.lib.getExe' prev.procps "ps"
+          else "/bin/ps";
+      })
+      # The branch restart test needs a Git checkout, but the fetched source is an archive.
+      ./opencode_model_router/nix_sandbox_restart.patch
     ];
 
     npmDepsHash = hash-npm-deps;
     dontNpmBuild = true;
     doCheck = true;
+    # The classifier recognizes /tmp as an absolute external path; /build would break path fixtures.
+    # A private child keeps test sentinels away from arbitrary entries in the shared /tmp root.
+    # Nix's npm hook puts the build PATH before a script's local node_modules/.bin; nested fixtures need their own bins.
+    # The tests generate fake Vitest scripts after patchShebangs has run, so their shebang strings need substitution.
     preCheck = ''
-      # The classifier recognizes /tmp as an absolute external path. Nix's default /build temp path would make those
-      # integration fixtures appear to be non-path tokens. Use a private child so test sentinels cannot collide with
-      # arbitrary entries in the shared /tmp root.
       tmpdir="$(mktemp -d /tmp/opencode-model-router.XXXXXX)"
       export TMPDIR="$(cd -P "$tmpdir" && pwd)"
       export npm_config_cache="$TMPDIR/npm-cache"
@@ -47,6 +54,11 @@ in {
       export GIT_AUTHOR_EMAIL="builder@nix.localhost"
       export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
       export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+
+      unset NIX_NODEJS_BUILDNPMPACKAGE
+
+      substituteInPlace test/unit/run-summary.test.ts test/unit/answer-dedup.test.ts \
+        --replace-fail '#!/bin/sh' '#!${prev.runtimeShell}'
     '';
     checkPhase = ''
       runHook preCheck
