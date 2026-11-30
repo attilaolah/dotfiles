@@ -1,7 +1,7 @@
 final: prev: let
-  github-tags = ["marco-jardim/opencode-model-router" "2.9.1"]; # extractVersion=^v(?<version>.*)$
-  hash-src = "sha256-NPqpXI+HLH3AQGkCkX2CDxbJnlbYOyphSUpHaG5LBNE=";
-  hash-npm-deps = "sha256-OH7HUgSJr8acQVX7XIqJYzlAvBSWksLOtJ1chH7Kv/A=";
+  github-tags = ["marco-jardim/opencode-model-router" "2.13.2"]; # extractVersion=^v(?<version>.*)$
+  hash-src = "sha256-V17zDI3QhbXqEarARj5+4qA8k4uR401tKOus1F7bhIw=";
+  hash-npm-deps = "sha256-67Hb1SMiecU5zumah0lA0WXiRAdGNeF2nlaFxCbqNUc=";
   version = builtins.elemAt github-tags 1;
 
   # Nixpkgs' full Node package links bin/node to nodejs-slim.
@@ -23,30 +23,48 @@ in {
     };
 
     patches = [
-      # Fresh processes cannot coordinate this wall-clock stale-lock assertion reliably under the Nix build sandbox.
-      ./opencode_model_router/slot_qa_1_4_21.patch
-      # The extra exclusions are sandbox-specific: Vitest's exec-branches worker exits SIGKILL in the Nix sandbox,
-      # while the restart fixture assumes the fetched source is a Git worktree (Nix fetches a source archive without
-      # .git). They must live in the Vitest project configuration because that overrides CLI --exclude arguments.
+      # This worker was killed in the Darwin sandbox; the Linux sandbox can run it.
+      # Vitest project configuration overrides CLI --exclude arguments.
       ./opencode_model_router/nix_sandbox_test_exclusions.patch
+      # Linux needs the Nix ps; Darwin needs BSD-compatible identity columns from /bin/ps.
+      (prev.replaceVars ./opencode_model_router/nix_sandbox_ps.patch {
+        ps =
+          if prev.stdenv.hostPlatform.isLinux
+          then prev.lib.getExe' prev.procps "ps"
+          else "/bin/ps";
+      })
+      # Keep exact executor-home denies on both case-sensitive and case-folding volumes.
+      ./opencode_model_router/case_folding_test_assertions.patch
+      # The branch restart test needs a Git checkout, but the fetched source is an archive.
+      ./opencode_model_router/nix_sandbox_restart.patch
+      # A closed Git is not proof its fsmonitor hook exited; verify before retiring the cleanup record.
+      ./opencode_model_router/exited_hook_cleanup.patch
     ];
 
     npmDepsHash = hash-npm-deps;
     dontNpmBuild = true;
     doCheck = true;
+    # The classifier recognizes /tmp as an absolute external path; /build would break path fixtures.
+    # A private child keeps test sentinels away from arbitrary entries in the shared /tmp root.
+    # Nix's npm hook puts the build PATH before a script's local node_modules/.bin; nested fixtures need their own bins.
+    # The tests generate fake Vitest scripts after patchShebangs has run, so their shebang strings need substitution.
     preCheck = ''
-      # The classifier recognizes /tmp as an absolute external path. Nix's default /build temp path would make those
-      # integration fixtures appear to be non-path tokens. Use a private child so test sentinels cannot collide with
-      # arbitrary entries in the shared /tmp root.
       tmpdir="$(mktemp -d /tmp/opencode-model-router.XXXXXX)"
       export TMPDIR="$(cd -P "$tmpdir" && pwd)"
       export npm_config_cache="$TMPDIR/npm-cache"
       mkdir -p "$npm_config_cache"
+      # Retain the capability guard for builders whose host-dependency allowlist still denies /bin/ps.
+      export OMR_NIX_BUILD=1
 
       export GIT_AUTHOR_NAME="nix builder"
       export GIT_AUTHOR_EMAIL="builder@nix.localhost"
       export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
       export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+
+      unset NIX_NODEJS_BUILDNPMPACKAGE
+
+      substituteInPlace test/unit/run-summary.test.ts test/unit/answer-dedup.test.ts \
+        --replace-fail '#!/bin/sh' '#!${prev.runtimeShell}'
     '';
     checkPhase = ''
       runHook preCheck
@@ -58,6 +76,7 @@ in {
     nativeCheckInputs = with prev; [
       git
       nodejs
+      # exec.test.ts uses ps from PATH to check inherited scheduling priority.
       procps
     ];
     passthru.plugin = "${final.opencode-model-router}/lib/node_modules/opencode-model-router";

@@ -1,0 +1,118 @@
+diff --git a/test/unit/exec-recorded-trees.test.ts b/test/unit/exec-recorded-trees.test.ts
+--- a/test/unit/exec-recorded-trees.test.ts
++++ b/test/unit/exec-recorded-trees.test.ts
+@@ -1,5 +1,5 @@
+ import { afterEach, describe, expect, it, vi } from "vitest";
+-import { spawn as spawnChild, type ChildProcess, type SpawnOptions } from "node:child_process";
++import { spawn as spawnChild, spawnSync, type ChildProcess, type SpawnOptions } from "node:child_process";
+ import { readFileSync } from "node:fs";
+ import { tmpdir } from "node:os";
+ import { join } from "node:path";
+@@ -752,19 +752,20 @@ describe.runIf(!isWin)("#192 PR4: the recorded start against a real process group (POSIX)", () => {
+     await exit;
+   }
+   const realProc = (path: string): string => readFileSync(path, "utf8");
++  const sandboxPs = (pid: number) => runPs(pid, (_file, args, options) => spawnSync("@ps@", args, options));
+ 
+   it("ps reads a live leader's group and start alike twice, in whole seconds near now; a reaped pid reads null", async () => {
+     const child = await leader();
+     try {
+-      const first = readPsStart(runPs, child.pid);
++      const first = readPsStart(sandboxPs, child.pid);
+       expect(first?.pgrp).toBe(child.pid);
+       expect(Number.isInteger(first?.ticks)).toBe(true);
+       expect(Math.abs((first?.ticks ?? 0) - Math.floor(Date.now() / 1000))).toBeLessThanOrEqual(120);
+-      expect(readPsStart(runPs, child.pid)).toEqual(first);
++      expect(readPsStart(sandboxPs, child.pid)).toEqual(first);
+     } finally {
+       await ended(child);
+     }
+-    expect(readPsStart(runPs, child.pid)).toBeNull();
++    expect(readPsStart(sandboxPs, child.pid)).toBeNull();
+   });
+ 
+       it("killRecordedTrees ends a dead server's group whose leader has the start processStart recorded, and leaves another start alone", async () => {
+diff --git a/test/helpers/owned-process.ts b/test/helpers/owned-process.ts
+--- a/test/helpers/owned-process.ts
++++ b/test/helpers/owned-process.ts
+@@ -188,7 +188,7 @@ async function posixIdentity(pid: number, timeoutMs: number): Promise<PosixIdentity | string> {
+       return error instanceof Error ? error.message : String(error);
+     }
+   }
+-  const { stdout, failure } = await run("ps", ["-o", "stat=", "-o", "lstart=", "-o", "args=", "-p", String(pid)], timeoutMs);
++  const { stdout, failure } = await run(process.platform === "darwin" ? "/bin/ps" : "ps", ["-o", "stat=", "-o", "lstart=", "-o", "args=", "-p", String(pid)], timeoutMs);
+   const m = /^\s*(\S+)\s+(\w{3}\s+\w{3}\s+\d+\s+\d\d:\d\d:\d\d\s+\d{4})\s+(.*)$/.exec(stdout.trim());
+   if (m === null) return failure ?? `unparsable ps output: ${stdout.trim()}`;
+   const createdMs = Date.parse(m[2] ?? "");
+diff --git a/test/helpers/nix-sandbox.ts b/test/helpers/nix-sandbox.ts
+new file mode 100644
+--- /dev/null
++++ b/test/helpers/nix-sandbox.ts
+@@ -0,0 +1,11 @@
++import { spawnSync } from "node:child_process";
++
++// Nix's Darwin builder cannot execute /bin/ps unless the daemon allows it as a host dependency.
++// Probe only in Nix builds: Linux and ordinary macOS runs retain all real-process coverage.
++const nixDarwin = process.platform === "darwin" && process.env.OMR_NIX_BUILD === "1";
++const ps = nixDarwin
++  ? spawnSync("/bin/ps", ["-o", "pgid=", "-o", "lstart=", "-p", String(process.pid)], {
++    encoding: "utf8", timeout: 2000, env: { LC_ALL: "C", TZ: "UTC0" },
++  })
++  : undefined;
++export const nixDarwinPsUnavailable = nixDarwin && (ps?.error !== undefined || ps?.status !== 0);
+diff --git a/test/unit/exec-recorded-trees.test.ts b/test/unit/exec-recorded-trees.test.ts
+--- a/test/unit/exec-recorded-trees.test.ts
++++ b/test/unit/exec-recorded-trees.test.ts
+@@ -24,5 +24,6 @@
+ } from "../../src/verify/exec";
+ import type { SpawnedProcess } from "../../src/verify/types";
++import { nixDarwinPsUnavailable } from "../helpers/nix-sandbox";
+ 
+ // #189 R2-pre-2: the spawn hooks of the process layer (real processes) and `killRecordedTrees`: the Windows sweep with a
+ // node stand-in in place of PowerShell (the sweep's script, protocol and failure handling, on every OS), the POSIX group
+@@ -824,2 +825,2 @@
+-  it("ps reads a live leader's group and start alike twice, in whole seconds near now; a reaped pid reads null", async () => {
++  it.skipIf(nixDarwinPsUnavailable)("ps reads a live leader's group and start alike twice, in whole seconds near now; a reaped pid reads null", async () => {
+     const child = await leader();
+@@ -838,2 +839,2 @@
+-  it("killRecordedTrees ends a dead server's group whose leader has the start processStart recorded, and leaves another start alone", async () => {
++  it.skipIf(nixDarwinPsUnavailable)("killRecordedTrees ends a dead server's group whose leader has the start processStart recorded, and leaves another start alone", async () => {
+     const start = (pid: number) => processStart(pid, { platform: process.platform, readProc: realProc });
+@@ -853,3 +854,9 @@
+-      expect(r.groups).toEqual([{ serverAlive: false, killed: [killed.pid], alive: [] }]);
++      // macOS parks an earlier start rather than treating it as a reused id (M1); Linux keeps its ticks rule.
++      expect(r.groups).toEqual([process.platform === "darwin" ? {
++        serverAlive: false, killed: [killed.pid], alive: [kept.pid],
++        reason: `process group ${kept.pid} cannot be confirmed: its leader started before the recorded start`,
++      } : {
++        serverAlive: false, killed: [killed.pid], alive: [],
++      }]);
+       expect(alive(killed.pid)).toBe(false);
+       expect(alive(kept.pid)).toBe(true);
+@@ -864,2 +871,2 @@
+-  it("processStart of this process is its ps start, in whole seconds", () => {
++  it.skipIf(nixDarwinPsUnavailable)("processStart of this process is its ps start, in whole seconds", () => {
+     expect(() => readFileSync(`/proc/${process.pid}/stat`, "utf8")).toThrow();
+@@ -877,2 +884,2 @@
+-  it("a leader's ps start survives its exec and two seconds, and the sweep kills its group by it", async () => {
++  it.skipIf(nixDarwinPsUnavailable)("a leader's ps start survives its exec and two seconds, and the sweep kills its group by it", async () => {
+     const child = spawnChild("/bin/sh", ["-c", "sleep 1.5; exec /bin/sleep 30"], { detached: true, stdio: "ignore" });
+diff --git a/test/unit/owned-process.test.ts b/test/unit/owned-process.test.ts
+--- a/test/unit/owned-process.test.ts
++++ b/test/unit/owned-process.test.ts
+@@ -5,6 +5,7 @@
+ import { afterEach, describe, expect, it } from "vitest";
+ import { KILL_OWNED_TIMEOUT_MS, killOwned, killOwnedScriptForTests, ownedPid, ownedPidFile } from "../helpers/owned-process";
+ import { spawnSyncFailure } from "../helpers/spawn-failure";
++import { nixDarwinPsUnavailable } from "../helpers/nix-sandbox";
+ 
+ // The test-cleanup helpers the process-sweep tests use: killOwned kills a pid only once its creation time and command
+ // line prove it is the recorded process; spawnSyncFailure keeps everything needed to classify a failed spawnSync.
+@@ -49,2 +50,2 @@
+-  it("kills only a live process whose creation time and command line match its record; reports every other pid", async () => {
++  it.skipIf(nixDarwinPsUnavailable)("kills only a live process whose creation time and command line match its record; reports every other pid", async () => {
+     const dir = mkdtempSync(join(tmpdir(), "omr-owned-"));
+@@ -85,2 +86,2 @@
+-  it("starts no verifier when every recorded pid is gone, and keeps the latest record of a pid recorded twice", async () => {
++  it.skipIf(nixDarwinPsUnavailable)("starts no verifier when every recorded pid is gone, and keeps the latest record of a pid recorded twice", async () => {
+     const dir = mkdtempSync(join(tmpdir(), "omr-owned-"));
