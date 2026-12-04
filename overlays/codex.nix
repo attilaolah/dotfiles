@@ -1,7 +1,7 @@
 final: prev: let
-  github-tags = ["openai/codex" "0.172.0"]; # extractVersion=^rust-v(?<version>.*)$
-  hash-src = "sha256-MDLBCNRb/1DNPZWegnF2yFDQU4IdSsgQcYOh0JV3EN8=";
-  hash-cargo-deps = "sha256-baArx7G/DmmT+1k4ykHoBnVU73ta0F+Hai4hWBkHV/Q=";
+  github-tags = ["openai/codex" "0.174.0"]; # extractVersion=^rust-v(?<version>.*)$
+  hash-src = "sha256-JkvW9yFohZqonbZNXoyEdsf7Sg1fEH7s1EmZZTN+l90=";
+  hash-cargo-deps = "sha256-5xsIONz9mIts27e/116pwa2e+zsQnvFSW6zQsFcJYwk=";
   version = builtins.elemAt github-tags 1;
 in {
   codex = prev.codex.overrideAttrs (_: let
