@@ -24,7 +24,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     opencode = {
-      url = "github:anomalyco/opencode/v2.4.2";
+      url = "github:anomalyco/opencode/v2.4.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     programmer-dvorak-compose = {
