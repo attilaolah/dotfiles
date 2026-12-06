@@ -32,31 +32,25 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # logseq_2: init (nixpkgs PR #516682)
-    nixpkgs-patch-pr-516682 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/516682.patch?full_index=1";
-      flake = false;
-    };
-
-    # mcp-atlassian: init at 0.24.4
+    # mcp-atlassian: init at 0.24.8
     nixpkgs-patch-pr-567590-1 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/9bd758744add06f12e446001cfb751c651c19982.patch?full_index=1";
+      url = "https://github.com/NixOS/nixpkgs/commit/efa73e59d58727ce3837e6422c3dd8466cac0b17.patch?full_index=1";
       flake = false;
     };
     nixpkgs-patch-pr-567590-2 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/b8ccd3aa688d3c229df80862ba8d12ab85898083.patch?full_index=1";
+      url = "https://github.com/NixOS/nixpkgs/commit/23fa5cc4af3b0465a38fa2be45bd28d113ac6b4e.patch?full_index=1";
       flake = false;
     };
     nixpkgs-patch-pr-567590-3 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/82c8dcbba75d2f4aff86d803452e8eb352b2ab4e.patch?full_index=1";
+      url = "https://github.com/NixOS/nixpkgs/commit/361f014286defcf104a09ae0b51343ff62c2be26.patch?full_index=1";
       flake = false;
     };
     nixpkgs-patch-pr-567590-4 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/854b2321133bf181fddb2b1b2f9315f6207f58d2.patch?full_index=1";
+      url = "https://github.com/NixOS/nixpkgs/commit/b8a39d278df9a33644eb8a47aef61f2d9ff6eeae.patch?full_index=1";
       flake = false;
     };
     nixpkgs-patch-pr-567590-5 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/a256a4a672eb96d463816e1a305591d117a16b64.patch?full_index=1";
+      url = "https://github.com/NixOS/nixpkgs/commit/c272a05ba83c93bf0c3e87c278d4f8cb62a19e73.patch?full_index=1";
       flake = false;
     };
   };
