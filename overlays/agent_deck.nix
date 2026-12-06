@@ -1,7 +1,7 @@
 final: prev: let
-  github-tags = ["asheshgoplani/agent-deck" "1.16.41"]; # extractVersion=^v(?<version>.*)$
-  hash-src = "sha256-EESKEF6N7RRAOLdpOj3pQ9N/+OFCzd8xJc2ZehS3VqQ=";
-  hash-vendor = "sha256-Y8/un4ndDtfy95AQrZnANVTzrI03pmAlemCv2iEVoV0=";
+  github-tags = ["asheshgoplani/agent-deck" "1.16.43"]; # extractVersion=^v(?<version>.*)$
+  hash-src = "sha256-sNeHI7OLB/lBvvuGpa7F9WEBL9mdHKsxQippTRXhlyw=";
+  hash-vendor = "sha256-exlPJN2iSY5Ctn1pz4Z25wD4XYLQnpa2EGl0M3Q2st8=";
   version = builtins.elemAt github-tags 1;
 in {
   agent-deck = prev.buildGoLatestModule {
@@ -21,18 +21,21 @@ in {
     doInstallCheck = true;
 
     # The upstream suite marks subprocess and external-service tests as short.
-    checkFlags =
-      ["-short"]
-      ++ prev.lib.optionals prev.stdenv.hostPlatform.isDarwin [
-        # Timing-sensitive wall-clock and XNU race tests on Darwin.
-        "-skip"
-        "^(${prev.lib.concatStringsSep "|" [
-          "TestInstallTickCancellationPreservesNonce"
-          "TestOutputBatchThroughput"
-          "TestPiWakeSocket_WriteFailureAfterDialIsCommittedNeverUnavailable"
-          "TestSpoolAppendMedianUnderOneMillisecond"
-        ]})$"
-      ];
+    checkFlags = [
+      "-short"
+      "-skip"
+      "^(${
+        # Timing-sensitive wall-clock and XNU race tests.
+        prev.lib.concatStringsSep "|" ([
+            "TestOutputBatchThroughput"
+          ]
+          ++ prev.lib.optionals prev.stdenv.hostPlatform.isDarwin [
+            "TestInstallTickCancellationPreservesNonce"
+            "TestPiWakeSocket_WriteFailureAfterDialIsCommittedNeverUnavailable"
+            "TestSpoolAppendMedianUnderOneMillisecond"
+          ])
+      })$"
+    ];
     checkPhase = ''
       runHook preCheck
       export GOFLAGS=''${GOFLAGS//-trimpath/}
