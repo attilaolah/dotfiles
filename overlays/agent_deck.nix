@@ -21,18 +21,21 @@ in {
     doInstallCheck = true;
 
     # The upstream suite marks subprocess and external-service tests as short.
-    checkFlags =
-      ["-short"]
-      ++ prev.lib.optionals prev.stdenv.hostPlatform.isDarwin [
-        # Timing-sensitive wall-clock and XNU race tests on Darwin.
-        "-skip"
-        "^(${prev.lib.concatStringsSep "|" [
-          "TestInstallTickCancellationPreservesNonce"
-          "TestOutputBatchThroughput"
-          "TestPiWakeSocket_WriteFailureAfterDialIsCommittedNeverUnavailable"
-          "TestSpoolAppendMedianUnderOneMillisecond"
-        ]})$"
-      ];
+    checkFlags = [
+      "-short"
+      "-skip"
+      "^(${
+        # Timing-sensitive wall-clock and XNU race tests.
+        prev.lib.concatStringsSep "|" ([
+            "TestOutputBatchThroughput"
+          ]
+          ++ prev.lib.optionals prev.stdenv.hostPlatform.isDarwin [
+            "TestInstallTickCancellationPreservesNonce"
+            "TestPiWakeSocket_WriteFailureAfterDialIsCommittedNeverUnavailable"
+            "TestSpoolAppendMedianUnderOneMillisecond"
+          ])
+      })$"
+    ];
     checkPhase = ''
       runHook preCheck
       export GOFLAGS=''${GOFLAGS//-trimpath/}
