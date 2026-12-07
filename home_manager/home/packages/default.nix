@@ -127,10 +127,6 @@
             "waybar"
           ];
       })
-      (llama-cpp.override {
-        cudaSupport = pkgs.config.cudaSupport or false;
-        metalSupport = pkgs.stdenv.hostPlatform.isDarwin;
-      })
       (import ./sops_restart.nix {inherit lib pkgs;})
 
       # Python + packages.
@@ -148,6 +144,9 @@
       ipython
     ])
     ++ lib.lists.optionals pkgs.stdenv.hostPlatform.isLinux [
+      # llamAmpere
+      llama-cpp
+
       # Not supported on darwin:
       bubblewrap
       traceroute

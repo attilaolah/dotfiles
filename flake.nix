@@ -19,6 +19,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    llamampere = {
+      url = "github:jakeatx/llamampere/v0.8.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     mcp-nixos = {
       url = "github:utensils/mcp-nixos/v3.1.1";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -61,6 +65,7 @@
     nix-darwin,
     home-manager,
     flake-parts,
+    llamampere,
     opencode,
     ...
   } @ inputs:
@@ -68,6 +73,7 @@
       inherit (nixpkgs) lib;
       overlays =
         [
+          llamampere.overlays.default
           opencode.overlays.default
           # Keep the upstream recursion workaround scoped to mcp-nixos until the fix is released:
           # https://github.com/utensils/mcp-nixos/commit/a0fb7ab7701d8aff179199536b7c2574ef05507a
@@ -115,6 +121,7 @@
               # nvidia-smi --query-gpu=compute_cap --format=csv,noheader
               cudaCapabilities = ["8.6"]; # RTX 3070
               cudaForwardCompat = false;
+              cudaEnableForwardCompat = false;
             };
           };
           work = {
