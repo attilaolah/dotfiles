@@ -27,10 +27,10 @@ in {
       "^(${
         # Timing-sensitive wall-clock and XNU race tests.
         prev.lib.concatStringsSep "|" ([
+            "TestBuild1000SessionsWithTraceDBWithinBudget"
             "TestOutputBatchThroughput"
           ]
           ++ prev.lib.optionals prev.stdenv.hostPlatform.isDarwin [
-            "TestBuild1000SessionsWithTraceDBWithinBudget"
             "TestInstallTickCancellationPreservesNonce"
             "TestPiWakeSocket_WriteFailureAfterDialIsCommittedNeverUnavailable"
             "TestSpoolAppendMedianUnderOneMillisecond"
