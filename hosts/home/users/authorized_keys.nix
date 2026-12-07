@@ -2,11 +2,14 @@
   users.users."${user.username}".openssh.authorizedKeys.keys = let
     ssh-ed25519 = prefix "ssh-ed25519";
     ecdsa-sha2-nistp256 = prefix "ecdsa-sha2-nistp256";
+    ecdsa-sha2-nistp384 = prefix "ecdsa-sha2-nistp384";
     prefix = alg: keys: map (key: "${alg} ${key}") keys;
   in
-    (ecdsa-sha2-nistp256 [
+    (ecdsa-sha2-nistp384 [
       # Secretive
-      "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJjvtnPSFVm3JL2oRLk9njHRiWBiFmsdbLmJNhcG4wu9UN+OFGJTM4pJhNys4rr0i+6xC/+9GTwNRw5McYmpW8c="
+      "AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBMdR70e0sYz+YoLOsirp/avrDTEnlV1W2GltO8U/fyUsSYAlugpA70d4OomtUjdIzR0RREGK5TbecYh5qDQN/ofwz5FXBzXdnBP2Qak919MdvBkmg2yKjw4D1YUruzABw=="
+    ])
+    ++ (ecdsa-sha2-nistp256 [
       # SSH ID: https://sshid.io/attilaolah
       "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCEJJ7NHOvH4qQZlJFxffjG9dkLSsm2RCR6raI5/QraYTRyObxGWXwuRw/QCBLuEPc4gUidlNJq8h5Zr/R24wTA="
       "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCtWafqtl3FtjCT15hjpC8zXJ512a6Z/GKTEa+oq7uKw0JLdSSxIPyL2fFImJFi6crwr2EsukWQnRo7qJ/3wLzs="
