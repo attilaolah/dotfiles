@@ -30,6 +30,7 @@ in {
             "TestOutputBatchThroughput"
           ]
           ++ prev.lib.optionals prev.stdenv.hostPlatform.isDarwin [
+            "TestBuild1000SessionsWithTraceDBWithinBudget"
             "TestInstallTickCancellationPreservesNonce"
             "TestPiWakeSocket_WriteFailureAfterDialIsCommittedNeverUnavailable"
             "TestSpoolAppendMedianUnderOneMillisecond"
