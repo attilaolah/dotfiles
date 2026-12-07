@@ -13,6 +13,7 @@
     ./resolved.nix
     ./rpcbind.nix
     ./samba.nix
+    ./strata.nix
     ./tailscale.nix
     ./tls.nix
     ./xserver.nix
