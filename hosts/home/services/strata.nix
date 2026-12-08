@@ -80,8 +80,7 @@ in {
             text = ''
               exec python3 ${strata}/share/strata/terminal/strata.py serve \
                 --profile ${lib.escapeShellArg profile} \
-                --host ::1 \
-                --port ${port}
+                --host ::1 --port ${port}
             '';
           });
           Restart = "on-failure";
