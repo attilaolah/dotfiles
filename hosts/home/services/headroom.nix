@@ -16,15 +16,18 @@ in {
       HOME = dir;
       DO_NOT_TRACK = "1";
 
+      HEADROOM_CONFIG_DIR = "/etc/headroom";
       HEADROOM_MEMORY_INJECTION_MODE = "disabled";
       HEADROOM_MODEL_LIMITS = builtins.toJSON {
         openai.context_limits.qwen4-35b-a3b-gsq-rco-iq3_xxs = 1024 * 256;
       };
       HEADROOM_TELEMETRY = "on";
+      HEADROOM_WORKSPACE_DIR = dir;
     };
     serviceConfig = {
       DynamicUser = true;
       StateDirectory = "headroom";
+      ConfigurationDirectory = "headroom";
       WorkingDirectory = dir;
       ExecStart = builtins.concatStringsSep " " [
         (lib.getExe pkgs.headroom)
