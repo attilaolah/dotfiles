@@ -8,7 +8,7 @@
   dir = "/var/lib/headroom";
 in {
   systemd.services.headroom = {
-    description = "Headroom proxy for Strata";
+    description = "Headroom proxy";
     wantedBy = ["multi-user.target"];
     wants = ["strata.service"];
     after = ["strata.service"];
