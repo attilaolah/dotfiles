@@ -43,7 +43,9 @@ in {
     };
   };
 
-  # Run once after placing the GGUFs in input/.
+  # After placing the GGUFs in input/, run:
+  #   systemctl start strata-setup.service
+  #   systemctl start strata.service
   # No downloads or preparation on service start.
   systemd.services = {
     strata = {
