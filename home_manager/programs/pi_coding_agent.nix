@@ -10,7 +10,7 @@ in {
     package = pkgs.pi-coding-agent;
     models.providers.strata = {
       api = "openai-responses";
-      baseUrl = "http://localhost:10985/v1";
+      baseUrl = "http://[::1]:10985/v1";
       apiKey = "local";
       models = [
         {

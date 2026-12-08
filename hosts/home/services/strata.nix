@@ -80,7 +80,7 @@ in {
             text = ''
               exec python3 ${strata}/share/strata/terminal/strata.py serve \
                 --profile ${lib.escapeShellArg profile} \
-                --host 127.0.0.1 \
+                --host ::1 \
                 --port ${port}
             '';
           });
