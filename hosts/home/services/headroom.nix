@@ -20,7 +20,6 @@ in {
       HEADROOM_MODEL_LIMITS = builtins.toJSON {
         openai.context_limits.qwen4-35b-a3b-gsq-rco-iq3_xxs = 1024 * 256;
       };
-      HEADROOM_OFFLINE = "1";
       HEADROOM_TELEMETRY = "on";
     };
     serviceConfig = {
