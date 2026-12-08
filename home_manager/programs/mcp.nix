@@ -11,14 +11,12 @@
       lib.mapAttrs
       (_: server:
         {
+          command = lib.getExe server.package;
           # Product-specific MCP servers are disabled by default.
           # Only enable MCPs that are useful or necessary in most sessions.
           enabled = lib.mkDefault false;
-
-          command = lib.getExe pkgs.gcf-proxy;
-          args = [(lib.getExe server.package)] ++ server.args or [];
         }
-        // builtins.removeAttrs server ["args" "package"])
+        // builtins.removeAttrs server ["package"])
       {
         atlassian = {
           description = "Atlassian";
