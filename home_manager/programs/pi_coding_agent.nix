@@ -10,13 +10,13 @@ in {
     package = pkgs.pi-coding-agent;
     models.providers.strata = {
       api = "openai-responses";
-      baseUrl = "http://localhost:10985/v1";
+      baseUrl = "http://[::1]:10985/v1";
       apiKey = "local";
       models = [
         {
           id = qwen;
-          contextWindow = 262144;
-          maxTokens = 8192;
+          contextWindow = 1024 * 256;
+          maxTokens = 1024 * 8;
         }
       ];
     };
@@ -29,11 +29,7 @@ in {
       defaultTools = ["+codemode"];
       defaultModel = qwen;
       defaultProvider = "strata";
-      enabledModels = [
-        qwen
-        "gpt-5.6-*"
-        "gpt-6-*"
-      ];
+      enabledModels = [qwen];
     };
   };
 
