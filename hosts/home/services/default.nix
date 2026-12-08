@@ -6,6 +6,7 @@
     ./davfs2.nix
     ./dbus.nix
     ./gvfs.nix
+    ./headroom.nix
     ./jellyfin.nix
     ./openssh.nix
     ./pipewire.nix

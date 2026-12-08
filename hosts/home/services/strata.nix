@@ -7,7 +7,7 @@
 }: let
   # Use this host's CUDA package set and capabilities.
   strata = (pkgs.extend nur-xddxdd.overlays.inSubTree).nur-xddxdd.strata;
-  port = 34490; # port-for strata
+  port = toString 34490; # port-for strata
 
   root = "/var/lib/strata";
   subdir = dir: lib.escapeShellArg "${root}/${dir}";
@@ -53,7 +53,7 @@ in {
       serviceConfig =
         common
         // {
-          ExecStart = "${lib.getExe (pkgs.writeShellApplication {
+          ExecStart = lib.getExe (pkgs.writeShellApplication {
             name = "strata-serve";
             runtimeInputs =
               runtime
@@ -77,9 +77,12 @@ in {
             text = ''
               ${env}
               export STRATA_NO_ACQUIRE=1
-              exec python3 ${strata}/share/strata/terminal/strata.py "$@"
+              exec python3 ${strata}/share/strata/terminal/strata.py serve \
+                --profile ${lib.escapeShellArg profile} \
+                --host 127.0.0.1 \
+                --port ${port}
             '';
-          })} serve --profile ${profile} --host 127.0.0.1 --port ${toString port}";
+          });
           Restart = "on-failure";
           RestartSec = 10;
           ProtectSystem = "strict";
@@ -106,8 +109,7 @@ in {
                 --gguf-dir ${subdir "input"} \
                 --mtp on \
                 --context ${toString (1024 * 256)} \
-                --port ${toString port} \
-                "$@"
+                --port ${port}
             '';
           });
           TimeoutStartSec = 0;
