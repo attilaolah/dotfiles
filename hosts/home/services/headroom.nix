@@ -12,7 +12,10 @@ in {
     wantedBy = ["multi-user.target"];
     wants = ["strata.service"];
     after = ["strata.service"];
-    environment.HOME = dir;
+    environment = {
+      HOME = dir;
+      DO_NOT_TRACK = "1";
+    };
     serviceConfig = {
       DynamicUser = true;
       StateDirectory = "headroom";
