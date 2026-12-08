@@ -3,17 +3,21 @@
   pkgs,
   ...
 }: let
-  qwen = "qwen3.8-flash-next";
+  qwen = "qwen4-35b-a3b-gsq-rco-iq3_xxs";
 in {
   programs.pi-coding-agent = {
     enable = true;
     package = pkgs.pi-coding-agent;
-    models.providers.openai = {
+    models.providers.strata = {
       api = "openai-responses";
-      # Local Headroom proxy:
-      baseUrl = "http://localhost:8787/v1";
+      baseUrl = "http://localhost:10985/v1";
+      apiKey = "local";
       models = [
-        {id = qwen;}
+        {
+          id = qwen;
+          contextWindow = 262144;
+          maxTokens = 8192;
+        }
       ];
     };
     settings = {
@@ -24,7 +28,7 @@ in {
       ];
       defaultTools = ["+codemode"];
       defaultModel = qwen;
-      defaultProvider = "openai";
+      defaultProvider = "strata";
       enabledModels = [
         qwen
         "gpt-5.6-*"
