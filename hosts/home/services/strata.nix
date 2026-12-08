@@ -12,14 +12,15 @@
   root = "/var/lib/strata";
   subdir = dir: lib.escapeShellArg "${root}/${dir}";
   profile = "${root}/terminal/strata-qwen4-35b-a3b-gsq-rco-iq3_xxs.json";
-  env = ''
-    export XDG_DATA_HOME=/var/lib
-    export XDG_CONFIG_HOME=${subdir "config"}
-    export XDG_CACHE_HOME=${subdir "cache"}
-    export XDG_STATE_HOME=${subdir "state"}
-    export STRATA_COMPONENTS_DIR=${subdir "components"}
-    export STRATA_NO_HANDOVER=1
-  '';
+  env = {
+    HOME = root;
+    XDG_DATA_HOME = "/var/lib";
+    XDG_CONFIG_HOME = subdir "config";
+    XDG_CACHE_HOME = subdir "cache";
+    XDG_STATE_HOME = subdir "state";
+    STRATA_COMPONENTS_DIR = subdir "components";
+    STRATA_NO_HANDOVER = "1";
+  };
   common = {
     User = "strata";
     Group = "strata";
@@ -49,7 +50,7 @@ in {
       description = "Strata: Qwen4 local inference engine";
       wantedBy = ["multi-user.target"];
       unitConfig.ConditionPathExists = profile;
-      environment.HOME = root;
+      environment = env // {STRATA_NO_ACQUIRE = "1";};
       serviceConfig =
         common
         // {
@@ -75,8 +76,6 @@ in {
                   ]))
               ];
             text = ''
-              ${env}
-              export STRATA_NO_ACQUIRE=1
               exec python3 ${strata}/share/strata/terminal/strata.py serve \
                 --profile ${lib.escapeShellArg profile} \
                 --host 127.0.0.1 \
@@ -92,7 +91,7 @@ in {
 
     strata-setup = {
       description = "Prepare Strata Qwen4 ISTA model";
-      environment.HOME = root;
+      environment = env;
       serviceConfig =
         common
         // {
@@ -101,7 +100,6 @@ in {
             name = "strata-setup";
             runtimeInputs = runtime ++ [strata];
             text = ''
-              ${env}
               exec strata --setup --yes --no-start \
                 --family qwen4-35b-a3b \
                 --model GSQ-RCO-IQ3_XXS \
