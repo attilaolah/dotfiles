@@ -42,7 +42,8 @@ in {
     };
   };
 
-  # Run once after placing the GGUFs in input/; no downloads or preparation on service start.
+  # Run once after placing the GGUFs in input/.
+  # No downloads or preparation on service start.
   systemd.services = {
     strata = {
       description = "Strata: Qwen4 local inference engine";
@@ -104,7 +105,7 @@ in {
                 --data-dir ${subdir "data"} \
                 --gguf-dir ${subdir "input"} \
                 --mtp on \
-                --context ${toString 1024 * 256} \
+                --context ${toString (1024 * 256)} \
                 --port ${toString port} \
                 "$@"
             '';
