@@ -2,8 +2,8 @@ final: prev: let
   # The CLI is distributed only as release binaries.
   # Renovate reads this tuple and updates the version from the release channel.
   coderabbit-cli = ["coderabbit-cli" "0.9.9"];
-  hash-src-aarch64-darwin = "sha256-kYHweUa56CCx+XweGUANjmOJGAFWetrDZhKujv5foec=";
-  hash-src-x86_64-linux = "sha256-Ndcm64J9Jvqe/AAvPiAzegZ9JosnN5qTYS3/0WbmaIU=";
+  hash-src-aarch64-darwin = "sha256-3Sn6tYbaB0QXPv0BhoC+U0JoNU+KcZsQukTbo8rJAbU=";
+  hash-src-x86_64-linux = "sha256-w613sEVx50rnZkm72GH7X3SgFn9Wc2Xzn/E/ffCcDi0=";
   version = builtins.elemAt coderabbit-cli 1;
 
   sources = prev.lib.mapAttrs (system: source:
