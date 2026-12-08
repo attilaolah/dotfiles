@@ -6,6 +6,7 @@
     ./davfs2.nix
     ./dbus.nix
     ./gvfs.nix
+    ./headroom.nix
     ./jellyfin.nix
     ./openssh.nix
     ./pipewire.nix
@@ -13,6 +14,7 @@
     ./resolved.nix
     ./rpcbind.nix
     ./samba.nix
+    ./strata.nix
     ./tailscale.nix
     ./tls.nix
     ./xserver.nix

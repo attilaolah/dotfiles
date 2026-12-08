@@ -31,6 +31,13 @@
       url = "github:attilaolah/programmer-dvorak-compose/v1.4.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nur-xddxdd = {
+      url = "github:xddxdd/nur-packages";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
+    };
 
     # mcp-atlassian: init at 0.24.8
     nixpkgs-patch-pr-567590-1 = {
@@ -222,6 +229,23 @@
         ...
       }: {
         formatter = pkgs.alejandra;
+
+        apps.port-for = {
+          type = "app";
+          program = lib.getExe (pkgs.writeShellApplication {
+            name = "port-for";
+            runtimeInputs = [pkgs.coreutils];
+            text = ''
+              if [ "$#" -ne 1 ]; then
+                echo "Usage: port-for NAME" >&2
+                exit 2
+              fi
+              hash=$(printf '%s' "$1" | sha256sum)
+              hash="''${hash:0:4}"
+              echo "$((1024 + 16#$hash % 64512))"
+            '';
+          });
+        };
 
         packages = let
           packageNames = lib.unique (["opencode"]
