@@ -7,7 +7,7 @@
 }: let
   # Use this host's CUDA package set and capabilities.
   strata = (pkgs.extend nur-xddxdd.overlays.inSubTree).nur-xddxdd.strata;
-  port = 34491; # port-for strata
+  port = 34490; # port-for strata
 
   root = "/var/lib/strata";
   subdir = dir: lib.escapeShellArg "${root}/${dir}";

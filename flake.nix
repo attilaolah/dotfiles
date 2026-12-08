@@ -230,6 +230,23 @@
       }: {
         formatter = pkgs.alejandra;
 
+        apps.port-for = {
+          type = "app";
+          program = lib.getExe (pkgs.writeShellApplication {
+            name = "port-for";
+            runtimeInputs = [pkgs.coreutils];
+            text = ''
+              if [ "$#" -ne 1 ]; then
+                echo "Usage: port-for NAME" >&2
+                exit 2
+              fi
+              hash=$(printf '%s' "$1" | sha256sum)
+              hash="''${hash:0:4}"
+              echo "$((1024 + 16#$hash % 64512))"
+            '';
+          });
+        };
+
         packages = let
           packageNames = lib.unique (["opencode"]
             ++ lib.pipe (lib.attrNames overlayFileNames) [
