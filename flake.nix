@@ -31,9 +31,12 @@
       url = "github:attilaolah/programmer-dvorak-compose/v1.4.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    strata = {
-      url = "github:Robotino04/strata.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+    nur-xddxdd = {
+      url = "github:xddxdd/nur-packages";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
     };
 
     # mcp-atlassian: init at 0.24.8
@@ -66,7 +69,6 @@
     home-manager,
     flake-parts,
     opencode,
-    strata,
     ...
   } @ inputs:
     flake-parts.lib.mkFlake {inherit inputs;} ({withSystem, ...}: let
@@ -74,7 +76,6 @@
       overlays =
         [
           opencode.overlays.default
-          strata.overlays.default
           # Keep the upstream recursion workaround scoped to mcp-nixos until the fix is released:
           # https://github.com/utensils/mcp-nixos/commit/a0fb7ab7701d8aff179199536b7c2574ef05507a
           (final: prev:
