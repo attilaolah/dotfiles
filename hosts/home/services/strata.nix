@@ -28,6 +28,10 @@
     NoNewPrivileges = true;
     PrivateTmp = true;
   };
+  runtime = [
+    config.hardware.nvidia.package
+    pkgs.coreutils
+  ];
 in {
   users = {
     groups.strata = {};
@@ -50,25 +54,25 @@ in {
         // {
           ExecStart = "${lib.getExe (pkgs.writeShellApplication {
             name = "strata-serve";
-            runtimeInputs = [
-              config.hardware.nvidia.package
-              pkgs.coreutils
-              (pkgs.python3.withPackages (ps:
-                with ps; [
-                  jinja2
-                  numpy
-                  packaging
-                  pillow
-                  psutil
-                  pyyaml
-                  regex
-                  requests
-                  textual
-                  tqdm
-                  truststore
-                  zstandard
-                ]))
-            ];
+            runtimeInputs =
+              runtime
+              ++ [
+                (pkgs.python3.withPackages (ps:
+                  with ps; [
+                    jinja2
+                    numpy
+                    packaging
+                    pillow
+                    psutil
+                    pyyaml
+                    regex
+                    requests
+                    textual
+                    tqdm
+                    truststore
+                    zstandard
+                  ]))
+              ];
             text = ''
               ${env}
               export STRATA_NO_ACQUIRE=1
@@ -91,11 +95,7 @@ in {
           Type = "oneshot";
           ExecStart = lib.getExe (pkgs.writeShellApplication {
             name = "strata-setup";
-            runtimeInputs = [
-              config.hardware.nvidia.package
-              pkgs.coreutils
-              strata
-            ];
+            runtimeInputs = runtime ++ [strata];
             text = ''
               ${env}
               exec strata --setup --yes --no-start \
