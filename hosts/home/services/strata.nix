@@ -20,6 +20,7 @@
     XDG_STATE_HOME = subdir "state";
     STRATA_COMPONENTS_DIR = subdir "components";
     STRATA_NO_HANDOVER = "1";
+    STRATA_ALLOWED_HOSTS = "strata.home.dorn.haus";
   };
   common = {
     User = "strata";
