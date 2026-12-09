@@ -47,13 +47,20 @@
           package = pkgs.fluxcd-operator-mcp;
           args = ["serve"];
         };
-        headroom = {
-          description = "Headroom";
-          package = pkgs.headroom;
-          args = ["mcp" "serve"];
-          # Necessary as the proxy is also on by default.
-          enabled = lib.mkDefault true;
-        };
+        headroom =
+          {
+            description = "Headroom";
+            package = pkgs.headroom;
+            args = ["mcp" "serve"];
+            # Necessary as the proxy is also on by default.
+            enabled = lib.mkDefault true;
+          }
+          # Only Linux hosts run the Headroom proxy service.
+          // lib.attrsets.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+            # Point Headroom Proxy at the local instance.
+            # This can be overwritten in project level configs for a local instance.
+            env.HEADROOM_PROXY_URL = "http://[::1]:10985";
+          };
         kubernetes = {
           description = "Kubernetes";
           package = pkgs.kubernetes-mcp-server;
