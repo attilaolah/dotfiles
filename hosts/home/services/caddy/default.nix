@@ -26,6 +26,8 @@
     key = "/etc/caddy/cloudflare.key";
   in {
     unitConfig.ConditionPathExists = key;
+    # ExecReload also needs the path when it adapts the Caddyfile.
+    environment.CADDY_CREDENTIALS_DIRECTORY = "%d";
     serviceConfig.LoadCredential = ["cloudflare:${key}"];
   };
 
