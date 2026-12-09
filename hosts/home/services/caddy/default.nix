@@ -21,9 +21,13 @@
 
   # Provision /etc/caddy/cloudflare.key (caddy:caddy, 0400) with a dorn.haus
   # Cloudflare API token scoped to Zone / Zone / Read and Zone / DNS / Edit.
-  systemd.services.caddy.unitConfig.ConditionPathExists = "/etc/caddy/cloudflare.key";
+  # Token rotation requires a restart. The initial token expires on 2027-12-09.
+  systemd.services.caddy = let
+    key = "/etc/caddy/cloudflare.key";
+  in {
+    unitConfig.ConditionPathExists = key;
+    serviceConfig.LoadCredential = ["cloudflare:${key}"];
+  };
 
-  # The key is root:tls and is not readable by the primary user.
-  # Grant the dedicated Caddy service account access without relaxing that protection.
   users.groups.tls.members = lib.mkAfter ["caddy"];
 }
