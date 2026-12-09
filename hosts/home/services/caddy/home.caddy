@@ -16,6 +16,11 @@ home.dorn.haus {
 	reverse_proxy http://[::1]:43461
 }
 
+jellyfin.home.dorn.haus {
+	import cloudflare_tls
+	reverse_proxy http://[::1]:8096
+}
+
 headroom.home.dorn.haus {
 	import cloudflare_tls
 	reverse_proxy http://[::1]:10985
