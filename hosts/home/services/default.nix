@@ -7,6 +7,7 @@
     ./dbus.nix
     ./gvfs.nix
     ./headroom.nix
+    ./homepage_dashboard.nix
     ./jellyfin.nix
     ./openssh.nix
     ./pipewire.nix
