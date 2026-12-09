@@ -51,6 +51,9 @@
           description = "Headroom";
           package = pkgs.headroom;
           args = ["mcp" "serve"];
+          # Point Headroom Proxy at the local instance.
+          # This can be overwritten in project level configs for a local instance.
+          env.HEADROOM_PROXY_URL = "http://[::1]:10985";
           # Necessary as the proxy is also on by default.
           enabled = lib.mkDefault true;
         };
