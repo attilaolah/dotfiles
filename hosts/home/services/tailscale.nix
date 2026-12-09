@@ -1,6 +1,6 @@
 {
   services.tailscale = {
     enable = true;
-    extraUpFlags = "--accept-routes --shields-up";
+    extraUpFlags = ["--accept-routes"];
   };
 }
