@@ -12,4 +12,12 @@
     # This is intentional to allow a smooth, planned cutover when applying the config.
     extraSetFlags = ["--shields-up=false"];
   };
+
+  # util-linux login uses the remote PAM service when Tailscale SSH passes -h.
+  security.pam.services.remote.text = ''
+    auth include login
+    account include login
+    password include login
+    session include login
+  '';
 }
