@@ -1,7 +1,7 @@
 final: prev: let
   github-tags = ["containers/kubernetes-mcp-server" "0.2.0"]; # extractVersion=^v(?<version>.*)$
-  hash-src = "sha256-GdOxzHS1zgJHh4EAqAj/WnjyavlBxmOIQw1tivhiCYw=";
-  hash-vendor = "sha256-rBwmgwNfD2XbB4POOm10/oi23/t2chLMoeGeKCKwWbw=";
+  hash-src = "sha256-e2foz4Gx2kQIvK3hnn0Fn9kOZBwpHnm6kUR6ycGhOiM=";
+  hash-vendor = "sha256-Ati8jQsSGcyeLQYItrO8tgAcv7HZoKVglJ/m8vSRK/8=";
   version = builtins.elemAt github-tags 1;
 in {
   kubernetes-mcp-server = prev.buildGoLatestModule {
