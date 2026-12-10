@@ -2,11 +2,12 @@
   imports = [
     ./avahi.nix
     ./blueman.nix
-    ./caddy.nix
+    ./caddy
     ./davfs2.nix
     ./dbus.nix
     ./gvfs.nix
     ./headroom.nix
+    ./homepage_dashboard.nix
     ./jellyfin.nix
     ./openssh.nix
     ./pipewire.nix

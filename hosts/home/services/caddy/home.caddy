@@ -1,0 +1,32 @@
+(cloudflare_tls) {
+	tls {
+		issuer acme {
+			dir https://acme-v02.api.letsencrypt.org/directory
+			disable_http_challenge
+			disable_tlsalpn_challenge
+			# Expand the systemd directory at parse time; read the token only at runtime.
+			dns cloudflare {file.{$CADDY_CREDENTIALS_DIRECTORY}/cloudflare}
+			resolvers 1.1.1.1 1.0.0.1
+		}
+	}
+}
+
+home.dorn.haus {
+	import cloudflare_tls
+	reverse_proxy http://[::1]:43461
+}
+
+jellyfin.home.dorn.haus {
+	import cloudflare_tls
+	reverse_proxy http://[::1]:8096
+}
+
+headroom.home.dorn.haus {
+	import cloudflare_tls
+	reverse_proxy http://[::1]:10985
+}
+
+strata.home.dorn.haus {
+	import cloudflare_tls
+	reverse_proxy http://[::1]:34490
+}

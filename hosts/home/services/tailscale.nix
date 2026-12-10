@@ -1,6 +1,9 @@
 {
   services.tailscale = {
     enable = true;
-    extraUpFlags = "--accept-routes --shields-up";
+    extraUpFlags = ["--accept-routes"];
+    # Changes to the extra set flags require manual operator cutover.
+    # This is intentional to allow a smooth, planned cutover when applying the config.
+    extraSetFlags = ["--shields-up=false"];
   };
 }
