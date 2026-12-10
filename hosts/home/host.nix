@@ -1,5 +1,5 @@
 rec {
   name = "home";
-  domain = "in.dorn.haus";
+  domain = "dorn.haus";
   fqdn = "${name}.${domain}";
 }
