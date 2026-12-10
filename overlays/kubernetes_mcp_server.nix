@@ -1,5 +1,5 @@
 final: prev: let
-  github-tags = ["containers/kubernetes-mcp-server" "0.1.3"]; # extractVersion=^v(?<version>.*)$
+  github-tags = ["containers/kubernetes-mcp-server" "0.2.0"]; # extractVersion=^v(?<version>.*)$
   hash-src = "sha256-GdOxzHS1zgJHh4EAqAj/WnjyavlBxmOIQw1tivhiCYw=";
   hash-vendor = "sha256-rBwmgwNfD2XbB4POOm10/oi23/t2chLMoeGeKCKwWbw=";
   version = builtins.elemAt github-tags 1;
