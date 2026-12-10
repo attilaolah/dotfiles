@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  llm-agents,
   ...
 }: {
   home.packages = with pkgs;
@@ -98,6 +99,7 @@
       coderabbit
       ctx7
       headroom
+      llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.hermes-agent
       qwen-code
       rea
 
