@@ -60,6 +60,16 @@
       url = "https://github.com/NixOS/nixpkgs/commit/c272a05ba83c93bf0c3e87c278d4f8cb62a19e73.patch?full_index=1";
       flake = false;
     };
+
+    # codebase-memory-mcp: 0.12.1 -> 0.13.0
+    nixpkgs-patch-pr-600153-1 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/bca976bcde0ac280fe455e5805380c7734979191.patch?full_index=1";
+      flake = false;
+    };
+    nixpkgs-patch-pr-600153-2 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/23084df1a39dc0dfde1734f94954c9ae9be53360.patch?full_index=1";
+      flake = false;
+    };
   };
 
   outputs = {
