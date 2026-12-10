@@ -13,10 +13,9 @@
     extraConfig = builtins.readFile ./home.caddy;
   };
 
-  # Allow HTTP, HTTPS and HTTP/3 on the tailnet without opening them globally.
   networking.firewall.interfaces.tailscale0 = {
-    allowedTCPPorts = [80 443];
-    allowedUDPPorts = [443];
+    allowedTCPPorts = [80 443]; # HTTP, HTTPS
+    allowedUDPPorts = [443]; # HTTP/3
   };
 
   # Provision /etc/caddy/cloudflare.key (caddy:caddy, 0400) with a dorn.haus
