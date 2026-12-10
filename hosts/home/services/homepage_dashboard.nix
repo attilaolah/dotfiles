@@ -2,6 +2,10 @@
   services.homepage-dashboard = let
     title = "HOME";
     host = "home.dorn.haus";
+    sections = {
+      services = "Local Services";
+      tailnet = "Tailnet Devices";
+    };
   in {
     enable = true;
     listenPort = 43461; # port-for homepage
@@ -9,14 +13,17 @@
     allowedHosts = host;
 
     settings = {
-      theme = "dark";
       title = "${title} | ${host}";
-      layout = {
-        "Local Services" = {
-          style = "row";
+      theme = "dark";
+      blockStyle = "refined";
+      layout = let
+        style = "row";
+      in {
+        ${sections.services} = {
+          inherit style;
           columns = 2;
         };
-        "Tailnet Devices" = {
+        ${sections.tailnet} = {
           style = "row";
           columns = 3;
         };
@@ -25,7 +32,7 @@
 
     services = [
       {
-        "Local Services" = [
+        ${sections.services} = [
           {
             Caddy = {
               icon = "caddy.svg";
@@ -111,7 +118,7 @@
         ];
       }
       {
-        "Tailnet Devices" =
+        ${sections.tailnet} =
           map
           ({
             name,
