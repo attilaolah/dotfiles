@@ -19,16 +19,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
+    };
     mcp-nixos = {
       url = "github:utensils/mcp-nixos/v3.1.2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    opencode = {
-      url = "github:anomalyco/opencode/v2.4.2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    programmer-dvorak-compose = {
-      url = "github:attilaolah/programmer-dvorak-compose/v1.4.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nur-xddxdd = {
@@ -37,6 +36,14 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
       };
+    };
+    opencode = {
+      url = "github:anomalyco/opencode/v2.4.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    programmer-dvorak-compose = {
+      url = "github:attilaolah/programmer-dvorak-compose/v1.4.2";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # mcp-atlassian: init at 0.24.8
