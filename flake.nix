@@ -292,10 +292,10 @@
 
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
+            dix
             go-task
             pkgs.home-manager
-            nix-output-monitor
-            nvd
+            rom
             sops
           ];
         };
