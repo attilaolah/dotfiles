@@ -51,11 +51,3 @@ sudo nixos-install --root /mnt --flake github:attilaolah/os#home --no-root-passw
 ```
 
 This will install the workstation (`#home` config).
-
-## 🚧 TODO
-
-Add remote builds for other machines:
-
-- Set up [impermanence][6]
-
-[6]: https://nixos.wiki/wiki/Impermanence
