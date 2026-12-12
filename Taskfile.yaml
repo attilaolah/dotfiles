@@ -4,13 +4,15 @@ version: 3
 vars:
   HOSTNAME_SHORT:
     sh: hostname -s | tr '[:upper:]' '[:lower:]'
-  REBUILD_CMD:
+  PLATFORM:
     sh: |
       case "$(uname -s)" in
-        Darwin) echo darwin-rebuild ;;
-        Linux) echo nixos-rebuild ;;
+        Darwin) echo darwin-rebuild darwinConfigurations ;;
+        Linux) echo nixos-rebuild nixosConfigurations ;;
         *) echo "Unsupported OS: $(uname -s)" >&2; exit 1 ;;
       esac
+  CONFIGURATIONS: '{{index (splitList " " .PLATFORM) 1}}'
+  REBUILD_CMD: '{{index (splitList " " .PLATFORM) 0}}'
 
 tasks:
   build:
@@ -18,8 +20,12 @@ tasks:
     cmds:
       - >-
         set -o pipefail;
+        {{- if .CLI_ARGS | splitArgs}}
+        rom build {{range .CLI_ARGS | splitArgs}}.#{{$.CONFIGURATIONS}}.{{$.HOSTNAME_SHORT}}.pkgs.{{.}} {{end}}
+        {{else}}
         {{.REBUILD_CMD}} build --flake ".#{{.HOSTNAME_SHORT}}" --log-format internal-json |&
         rom
+        {{end}}
 
   diff:
     desc: Build & diff against the current system
