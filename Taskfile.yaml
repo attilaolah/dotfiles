@@ -19,13 +19,13 @@ tasks:
       - >-
         set -o pipefail;
         {{.REBUILD_CMD}} build --flake ".#{{.HOSTNAME_SHORT}}" --log-format internal-json |&
-        nom --json
+        rom
 
   diff:
     desc: Build & diff against the current system
     cmds:
       - task: build
-      - nvd diff /run/current-system result
+      - dix diff /run/current-system result
 
   install:
     desc: Install (update) the current system
@@ -35,7 +35,7 @@ tasks:
       - >-
         set -o pipefail;
         sudo {{.REBUILD_CMD}} switch --flake ".#{{.HOSTNAME_SHORT}}" --log-format internal-json |&
-        nom --json
+        rom
 
   update:
     desc: Update Nix flakes

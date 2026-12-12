@@ -31,6 +31,7 @@
       devenv
       difftastic
       dig
+      dix
       exiftool
       expect
       fastfetch
@@ -65,6 +66,7 @@
       rclone
       renovate
       ripgrep
+      rom
       rsync
       ruff
       rustc
