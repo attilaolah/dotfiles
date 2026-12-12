@@ -1,7 +1,7 @@
 final: prev: let
   github-tags = ["marco-jardim/opencode-model-router" "2.17.0"]; # extractVersion=^v(?<version>.*)$
-  hash-src = "sha256-V17zDI3QhbXqEarARj5+4qA8k4uR401tKOus1F7bhIw=";
-  hash-npm-deps = "sha256-67Hb1SMiecU5zumah0lA0WXiRAdGNeF2nlaFxCbqNUc=";
+  hash-src = "sha256-qzJk/AvQKa9dbwvjWCd/2AY9ri581jrG77iV/BDAHNU=";
+  hash-npm-deps = "sha256-qzJk/AvQKa9dbwvjWCd/2AY9ri581jrG77iV/BDAHNU=";
   version = builtins.elemAt github-tags 1;
 
   # Nixpkgs' full Node package links bin/node to nodejs-slim.
