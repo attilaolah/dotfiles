@@ -1,17 +1,24 @@
 {
   config,
   lib,
+  nur-ataraxiasjel,
   nur-xddxdd,
   pkgs,
   ...
 }: let
   # Use this host's CUDA package set and capabilities.
   strata = (pkgs.extend nur-xddxdd.overlays.inSubTree).nur-xddxdd.strata;
+  # Experiment: serve RustingStrata under the same service name, port and
+  # consumers (headroom, caddy) in place of Strata. Revert with git if it fails.
+  rustingstrata = (pkgs.extend nur-ataraxiasjel.overlays.default).rustingstrata;
   port = toString 34490; # port-for strata
 
   root = "/var/lib/strata";
   subdir = dir: lib.escapeShellArg "${root}/${dir}";
-  profile = "${root}/terminal/strata-qwen4-35b-a3b-gsq-rco-iq3_xxs.json";
+  ggufDir = "${root}/input"; # GGUFs strata-setup downloads
+  # Same context as Strata ran with; Q8 KV keeps the cache small enough to
+  # share an 8 GB card with the expert cache. Lower ctx if VRAM runs tight.
+  ctx = toString (1024 * 256);
   env = {
     HOME = root;
     XDG_DATA_HOME = "/var/lib";
@@ -50,9 +57,9 @@ in {
   # No downloads or preparation on service start.
   systemd.services = {
     strata = {
-      description = "Strata: Qwen4 local inference engine";
+      description = "Strata: Qwen4 local inference engine (RustingStrata)";
       wantedBy = ["multi-user.target"];
-      unitConfig.ConditionPathExists = profile;
+      unitConfig.ConditionPathExists = ggufDir;
       environment = env // {STRATA_NO_ACQUIRE = "1";};
       serviceConfig =
         common
@@ -62,26 +69,26 @@ in {
             runtimeInputs =
               runtime
               ++ [
-                (pkgs.python3.withPackages (ps:
-                  with ps; [
-                    jinja2
-                    numpy
-                    packaging
-                    pillow
-                    psutil
-                    pyyaml
-                    regex
-                    requests
-                    textual
-                    tqdm
-                    truststore
-                    zstandard
-                  ]))
+                pkgs.findutils
+                rustingstrata
               ];
             text = ''
-              exec python3 ${strata}/share/strata/terminal/strata.py serve \
-                --profile ${lib.escapeShellArg profile} \
-                --host ::1 --port ${port}
+              # The CUDA backend needs NVRTC, which the driver bundles but
+              # RustingStrata does not search for; without it, it falls back
+              # to Vulkan.
+              nvrtc=$(find ${config.hardware.nvidia.package}/lib -maxdepth 1 -name 'libnvrtc.so*' -print -quit)
+              [ -n "$nvrtc" ] && export STRATA_NVRTC="$nvrtc"
+              export LD_LIBRARY_PATH=${config.hardware.nvidia.package}/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+
+              # The MTP sidecar strata-setup may download beside the model is not the model file.
+              model=$(find ${ggufDir} -maxdepth 1 -name '*.gguf' ! -iname '*mtp*' | sort | head -n1)
+              if [ -z "$model" ]; then
+                echo "No GGUF in ${ggufDir}; run strata-setup.service first." >&2
+                exit 1
+              fi
+              exec rustingstrata serve --model "$model" --gpu \
+                --ctx ${ctx} --kv q8 --mtp 1 \
+                --addr "[::1]:${port}"
             '';
           });
           Restart = "on-failure";

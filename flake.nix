@@ -41,6 +41,15 @@
       url = "github:anomalyco/opencode/v2.5.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # rustingstrata: pure-Rust Strata engine, to try alongside strata.
+    nur-ataraxiasjel = {
+      url = "github:AtaraxiaSjel/nur";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
+    };
     programmer-dvorak-compose = {
       url = "github:attilaolah/programmer-dvorak-compose/v1.4.2";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -294,7 +303,13 @@
           exportedHashOutputs = lib.foldl' lib.recursiveUpdate {} (map hashOutputsFor packageNames);
         in
           exportedPackages
-          // exportedHashOutputs;
+          // exportedHashOutputs
+          // {
+            # Not in the global overlays: the NUR repo re-imports pkgs.overlays,
+            # so adding it there would recurse. Extend per use instead, like
+            # strata.nix does with nur-xddxdd.
+            rustingstrata = (pkgs.extend inputs.nur-ataraxiasjel.overlays.default).rustingstrata;
+          };
 
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [

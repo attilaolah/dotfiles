@@ -103,6 +103,22 @@
         "type": "github"
       }
     },
+    "flake-compat_3": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -136,6 +152,28 @@
       "original": {
         "owner": "hercules-ci",
         "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "git-hooks": {
+      "inputs": {
+        "flake-compat": "flake-compat",
+        "nixpkgs": [
+          "nur-ataraxiasjel",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795742716,
+        "narHash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk=",
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
+        "rev": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cachix",
+        "repo": "git-hooks.nix",
         "type": "github"
       }
     },
@@ -209,7 +247,7 @@
     },
     "nix-cachyos-kernel": {
       "inputs": {
-        "flake-compat": "flake-compat",
+        "flake-compat": "flake-compat_2",
         "flake-parts": [
           "nur-xddxdd",
           "flake-parts"
@@ -469,6 +507,30 @@
         "type": "github"
       }
     },
+    "nur-ataraxiasjel": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "git-hooks": "git-hooks",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797079686,
+        "narHash": "sha256-TN9lTJ+TwuufCYsywlrsD3SnRMlM0/HC4iJkokqJgLU=",
+        "owner": "AtaraxiaSjel",
+        "repo": "nur",
+        "rev": "6f34f3ac3a8720bb6dd8c1cff34ef4dc4ceaf72e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AtaraxiaSjel",
+        "repo": "nur",
+        "type": "github"
+      }
+    },
     "nur-xddxdd": {
       "inputs": {
         "devshell": "devshell_2",
@@ -521,7 +583,7 @@
     },
     "pre-commit-hooks-nix": {
       "inputs": {
-        "flake-compat": "flake-compat_2",
+        "flake-compat": "flake-compat_3",
         "nixpkgs": [
           "nur-xddxdd",
           "nixpkgs"
@@ -579,6 +641,7 @@
         "nixpkgs-patch-pr-600153-2": "nixpkgs-patch-pr-600153-2",
         "nixpkgs-patch-pr-600301-1": "nixpkgs-patch-pr-600301-1",
         "nixpkgs-patcher": "nixpkgs-patcher",
+        "nur-ataraxiasjel": "nur-ataraxiasjel",
         "nur-xddxdd": "nur-xddxdd",
         "opencode": "opencode",
         "programmer-dvorak-compose": "programmer-dvorak-compose",
