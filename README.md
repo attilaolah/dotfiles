@@ -56,7 +56,6 @@ This will install the workstation (`#home` config).
 
 Add remote builds for other machines:
 
-- Secrets & keys
 - Set up [impermanence][6]
 
 [6]: https://nixos.wiki/wiki/Impermanence
