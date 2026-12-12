@@ -1,5 +1,5 @@
 final: prev: let
-  github-tags = ["marco-jardim/opencode-model-router" "2.13.2"]; # extractVersion=^v(?<version>.*)$
+  github-tags = ["marco-jardim/opencode-model-router" "2.17.0"]; # extractVersion=^v(?<version>.*)$
   hash-src = "sha256-V17zDI3QhbXqEarARj5+4qA8k4uR401tKOus1F7bhIw=";
   hash-npm-deps = "sha256-67Hb1SMiecU5zumah0lA0WXiRAdGNeF2nlaFxCbqNUc=";
   version = builtins.elemAt github-tags 1;
