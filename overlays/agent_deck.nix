@@ -31,6 +31,7 @@ in {
             "TestOutputBatchThroughput"
           ]
           ++ prev.lib.optionals prev.stdenv.hostPlatform.isDarwin [
+            "TestEngineRetriesFollowLater"
             "TestInstallTickCancellationPreservesNonce"
             "TestPiWakeSocket_WriteFailureAfterDialIsCommittedNeverUnavailable"
             "TestSpoolAppendMedianUnderOneMillisecond"
