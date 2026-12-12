@@ -9,7 +9,7 @@ diff --git a/test/unit/tree-kill.test.ts b/test/unit/tree-kill.test.ts
      track(hookRecord());
      expect(exits.size).toBe(1);
      const [exited] = [...exits];
-@@ -142,4 +143,8 @@ describe("QA-G-6: the snapshot's git is ended with its whole tree", () => {
+@@ -142,6 +143,10 @@ describe("QA-G-6: the snapshot's git is ended with its whole tree", () => {
      expect(exits.size).toBe(1);
      await exited;
      expect(exits.size).toBe(0);
@@ -18,3 +18,5 @@ diff --git a/test/unit/tree-kill.test.ts b/test/unit/tree-kill.test.ts
 +    expect(await waitFor(() => !alive(pid), 3000)).toBe(true);
 +    forget(pid);
    }, 40_000);
+ 
+   it("the timeout ends what git spawned too", async () => {

@@ -1,7 +1,7 @@
 diff --git a/test/integration/v2-background-restart.test.ts b/test/integration/v2-background-restart.test.ts
 --- a/test/integration/v2-background-restart.test.ts
 +++ b/test/integration/v2-background-restart.test.ts
-@@ -265,10 +265,13 @@ describe("QA-SYNC1-3: a restored held entry is never re-gated with fewer checks than before the restart", () => {
+@@ -265,10 +265,13 @@ describe("QA-SYNC1-3: a restored held entry is never re-gated with fewer checks
    it("an entry journaled with its dispatch-time head is re-gated with the branch check: a head on another branch is refused", async () => {
      const handle = `vrf_${"9".repeat(24)}`;
      const callID = "call-sync1-dispatchHead";
