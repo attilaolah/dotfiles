@@ -21,6 +21,9 @@
     STRATA_COMPONENTS_DIR = subdir "components";
     STRATA_NO_HANDOVER = "1";
     STRATA_ALLOWED_HOSTS = "strata.home.dorn.haus";
+    # Strata's telemetry loads NVML via ctypes.CDLL("libnvidia-ml.so.1"); the driver must be on the
+    # loader's search path, not just PATH (runtimeInputs only extends PATH).
+    LD_LIBRARY_PATH = lib.makeLibraryPath [config.hardware.nvidia.package];
   };
   common = {
     User = "strata";
