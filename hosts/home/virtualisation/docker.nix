@@ -1,8 +1,9 @@
 {
-  virtualisation.docker = {
+  virtualisation.docker.rootless = {
     enable = true;
 
-    enableOnBoot = false; # use socket activation
+    # Point DOCKER_HOST at the rootless daemon for all users' shells.
+    setSocketVariable = true;
 
     daemon.settings = {
       ipv6 = true;
