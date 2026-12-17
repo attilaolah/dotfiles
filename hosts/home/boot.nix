@@ -43,6 +43,7 @@
       availableKernelModules = [
         "ahci"
         "nvme"
+        "r8169"
         "usb_storage"
         "usbhid"
         "xhci_pci"
