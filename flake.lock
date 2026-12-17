@@ -146,11 +146,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797138132,
-        "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
+        "lastModified": 1797414674,
+        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e07373d2912055ee814b53067971ab098ac153d6",
+        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
         "type": "github"
       },
       "original": {
@@ -171,11 +171,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797237067,
-        "narHash": "sha256-dmCAOMO3WN0O1I0+2/avADdnbEGOLUbAqL8GPfSUIRY=",
+        "lastModified": 1797499250,
+        "narHash": "sha256-Ok2HCXOsiHl3UUceh8AZQFVYEk6N9x+XtvEjAAg00S4=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "92ed3c3ffc6ce4331415c5167b7f84068b9a4d46",
+        "rev": "9a7d0a883d1da85d420eb58839fba7b857b213c7",
         "type": "github"
       },
       "original": {
@@ -217,11 +217,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797232957,
-        "narHash": "sha256-aVvBHSNFqc5Ggk5usLnYr8c6/yUx3BW1ckhZNSoGUcs=",
+        "lastModified": 1797464665,
+        "narHash": "sha256-ZirLEj2iqVsiz/ZiS8iwB35htdojlofaQ7oFRF3Q1ik=",
         "owner": "xddxdd",
         "repo": "nix-cachyos-kernel",
-        "rev": "bd6bee82c917133a4992ed83e11306806a46a274",
+        "rev": "de6ee922814c9708c446f0f8849f4df16917463d",
         "type": "github"
       },
       "original": {
@@ -238,11 +238,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797252359,
-        "narHash": "sha256-22TZjBtGy9roGhrz1kd/8Q8opk70P/y2jgX/uFmaJ30=",
+        "lastModified": 1797468427,
+        "narHash": "sha256-HVb6hf9ZKZqFM4t+FsRSGw7o5kDUiDBu3b0m8f62pRc=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "d49c4bc6b6e59b49a0096e8b3c53346c9d9af18a",
+        "rev": "6243c96409db44b509eb82bd0fefb04944c30bea",
         "type": "github"
       },
       "original": {
@@ -285,11 +285,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796846744,
-        "narHash": "sha256-3LrEdBiC+zStugvHBi55ughyj7+JHACJQlbPiWbVoWw=",
+        "lastModified": 1797451527,
+        "narHash": "sha256-2teqqIfc+TWu63CsY5HK+aYh/zIphYMh+ZJm6eSzN0s=",
         "owner": "Mic92",
         "repo": "nixfmt-rs",
-        "rev": "c97319fbcf7201b12ee84a7380bc4d5aa03635ca",
+        "rev": "cfdf01ed37c00a4be8ea4795c98f292d116b9485",
         "type": "github"
       },
       "original": {
@@ -300,11 +300,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -402,30 +402,6 @@
         "url": "https://github.com/NixOS/nixpkgs/commit/c272a05ba83c93bf0c3e87c278d4f8cb62a19e73.patch?full_index=1"
       }
     },
-    "nixpkgs-patch-pr-600153-1": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-Ba0djQnyjwawzJuLbqA53f3wbv63I7hb3aKACsdXPRY=",
-        "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/commit/bca976bcde0ac280fe455e5805380c7734979191.patch?full_index=1"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/commit/bca976bcde0ac280fe455e5805380c7734979191.patch?full_index=1"
-      }
-    },
-    "nixpkgs-patch-pr-600153-2": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-WxbzcsLb6bVYPDC4dTjYDoQmMW0TNTHYXq4H+SOTEhQ=",
-        "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/commit/23084df1a39dc0dfde1734f94954c9ae9be53360.patch?full_index=1"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/commit/23084df1a39dc0dfde1734f94954c9ae9be53360.patch?full_index=1"
-      }
-    },
     "nixpkgs-patch-pr-600301-1": {
       "flake": false,
       "locked": {
@@ -455,11 +431,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797167217,
-        "narHash": "sha256-SLqFLjIXIVGZqYQIufJX9RZ37xT6YQOW2HhmAkyE2RE=",
+        "lastModified": 1797435583,
+        "narHash": "sha256-WQlNNb+HuQiaAIW0AnA4IAbHYma6zhZy5MmtvCfJa/I=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "3584e7fe41e00d8de92772dde2fd18ea69eb3696",
+        "rev": "b87e3e77ad1906fff9d492fce06ff242b50f696a",
         "type": "github"
       },
       "original": {
@@ -485,11 +461,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797239055,
-        "narHash": "sha256-DXkYQbQfq+Uluw1qizYJKJ3vLT2//LpVIHhx74C1jCw=",
+        "lastModified": 1797538188,
+        "narHash": "sha256-9/K++feNggURC0/rCUlpwTOSlWYHJLZmkRbAcEJPWe8=",
         "owner": "xddxdd",
         "repo": "nur-packages",
-        "rev": "853063c6f2961a648ba07cb0898cda84ae139e98",
+        "rev": "e1d0a444f32591f72a41830b7a13d20d1cd3d039",
         "type": "github"
       },
       "original": {
@@ -575,8 +551,6 @@
         "nixpkgs-patch-pr-567590-3": "nixpkgs-patch-pr-567590-3",
         "nixpkgs-patch-pr-567590-4": "nixpkgs-patch-pr-567590-4",
         "nixpkgs-patch-pr-567590-5": "nixpkgs-patch-pr-567590-5",
-        "nixpkgs-patch-pr-600153-1": "nixpkgs-patch-pr-600153-1",
-        "nixpkgs-patch-pr-600153-2": "nixpkgs-patch-pr-600153-2",
         "nixpkgs-patch-pr-600301-1": "nixpkgs-patch-pr-600301-1",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nur-xddxdd": "nur-xddxdd",
