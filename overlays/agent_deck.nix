@@ -29,6 +29,7 @@ in {
         prev.lib.concatStringsSep "|" ([
             "TestBuild1000SessionsWithTraceDBWithinBudget"
             "TestBuild1000SessionsWithinBudget"
+            "TestInstallTickCancellationPreservesNonce"
             "TestOutputBatchThroughput"
           ]
           ++ prev.lib.optionals prev.stdenv.hostPlatform.isDarwin [
