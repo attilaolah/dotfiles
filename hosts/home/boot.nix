@@ -60,6 +60,10 @@
         crypta = luksDev 0; # 2T
         cryptb = luksDev 1; # 2T
       };
+      clevisLuksAskpass = {
+        enable = true;
+        useTang = true;
+      };
       services.lvm.enable = true;
       network = {
         flushBeforeStage2 = true;
