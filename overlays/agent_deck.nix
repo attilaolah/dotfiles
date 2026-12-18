@@ -29,7 +29,9 @@ in {
         prev.lib.concatStringsSep "|" ([
             "TestBuild1000SessionsWithTraceDBWithinBudget"
             "TestBuild1000SessionsWithinBudget"
+            "TestDivert_ConcurrentWritersAndChildren"
             "TestEngineFailingFollowKeepsPolling"
+            "TestEngineMirrorStopsOnTransport"
             "TestInstallTickCancellationPreservesNonce"
             "TestOutputBatchThroughput"
           ]
