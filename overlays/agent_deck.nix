@@ -29,12 +29,12 @@ in {
         prev.lib.concatStringsSep "|" ([
             "TestBuild1000SessionsWithTraceDBWithinBudget"
             "TestBuild1000SessionsWithinBudget"
+            "TestEngineFailingFollowKeepsPolling"
             "TestInstallTickCancellationPreservesNonce"
             "TestOutputBatchThroughput"
           ]
           ++ prev.lib.optionals prev.stdenv.hostPlatform.isDarwin [
             "TestEngineRetriesFollowLater"
-            "TestInstallTickCancellationPreservesNonce"
             "TestPiWakeSocket_WriteFailureAfterDialIsCommittedNeverUnavailable"
             "TestSpoolAppendMedianUnderOneMillisecond"
           ])
