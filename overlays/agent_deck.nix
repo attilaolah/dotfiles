@@ -28,6 +28,7 @@ in {
         # Timing-sensitive wall-clock and XNU race tests.
         prev.lib.concatStringsSep "|" ([
             "TestBuild1000SessionsWithTraceDBWithinBudget"
+            "TestBuild1000SessionsWithinBudget"
             "TestOutputBatchThroughput"
           ]
           ++ prev.lib.optionals prev.stdenv.hostPlatform.isDarwin [
