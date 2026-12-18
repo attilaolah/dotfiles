@@ -56,6 +56,14 @@
         cryptb = luksDev 1; # 2T
       };
       services.lvm.enable = true;
+      network.flushBeforeStage2 = true;
+      systemd.network = {
+        enable = true;
+        networks."10-enp7s0" = {
+          matchConfig.Name = "enp7s0";
+          networkConfig.DHCP = "ipv4";
+        };
+      };
     };
     tmp = {
       useTmpfs = true;
