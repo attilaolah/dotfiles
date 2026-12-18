@@ -38,7 +38,7 @@
       };
     };
     opencode = {
-      url = "github:anomalyco/opencode/v2.5.1";
+      url = "github:anomalyco/opencode/v2.6.4";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     programmer-dvorak-compose = {
