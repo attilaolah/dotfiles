@@ -1,4 +1,9 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  user,
+  ...
+}: {
   boot = {
     plymouth.enable = true;
 
@@ -56,7 +61,15 @@
         cryptb = luksDev 1; # 2T
       };
       services.lvm.enable = true;
-      network.flushBeforeStage2 = true;
+      network = {
+        flushBeforeStage2 = true;
+        ssh = {
+          enable = true;
+          port = 2222;
+          hostKeys = ["/etc/secrets/initrd/ssh_host_mldsa44_ed25519_key"];
+          authorizedKeys = config.users.users.${user.username}.openssh.authorizedKeys.keys;
+        };
+      };
       systemd.network = {
         enable = true;
         networks."10-enp7s0" = {
