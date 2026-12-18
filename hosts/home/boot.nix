@@ -15,27 +15,25 @@
 
     supportedFilesystems = ["nfs"];
 
-    loader = {
-      grub = {
-        enable = true;
-        device = "nodev";
-        enableCryptodisk = true;
-        efiSupport = true;
+    loader.grub = {
+      enable = true;
+      device = "nodev";
+      enableCryptodisk = true;
+      efiSupport = true;
 
-        # Save EFI binary as EFI/BOOT/BOOTX64.EFI. This is not really
-        # necessary, but this way the system can boot even if NVRAM entries get
-        # wiped for whatever reason: just boot from removable device as usual.
-        efiInstallAsRemovable = true;
+      # Save EFI binary as EFI/BOOT/BOOTX64.EFI. This is not really
+      # necessary, but this way the system can boot even if NVRAM entries get
+      # wiped for whatever reason: just boot from removable device as usual.
+      efiInstallAsRemovable = true;
 
-        # Lately the initial ram disk has grown quite a bit.
-        # Maybe some kernel module that is included transitively is too big?
-        configurationLimit = 5;
+      # Lately the initial ram disk has grown quite a bit.
+      # Maybe some kernel module that is included transitively is too big?
+      configurationLimit = 5;
 
-        useOSProber = false;
-        extraEntries = ''
-          menuentry 'UEFI Firmware Settings' { fwsetup }
-        '';
-      };
+      useOSProber = false;
+      extraEntries = ''
+        menuentry 'UEFI Firmware Settings' { fwsetup }
+      '';
     };
 
     initrd = {
