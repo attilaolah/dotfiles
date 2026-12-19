@@ -44,9 +44,14 @@ for remote targets. Mind. Blown. 🤯 Also check out [Xe's blog][7].
 ## 🛠️ Installing
 
 Boot from a NixOS install USB, unlock the LUKS devices, mount the LVM volume to
-`/mnt`, the ESP partition to `/mnt/boot`, then run:
+`/mnt`, and mount the ESP partition to `/mnt/boot`.
+
+Generate the initrd SSH host key required for remote LUKS unlock, then run the
+installer:
 
 ```sh
+sudo install -d -m 700 /mnt/etc/secrets/initrd
+sudo ssh-keygen -t mldsa44-ed25519 -N "" -f /mnt/etc/secrets/initrd/ssh_host_mldsa44_ed25519_key
 sudo nixos-install --root /mnt --flake github:attilaolah/os#home --no-root-password
 ```
 
