@@ -104,6 +104,7 @@
       llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.hermes-agent
       qwen-code
       rea
+      silverbullet
 
       # NodeJS
       bun
