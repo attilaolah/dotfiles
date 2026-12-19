@@ -21,7 +21,6 @@
           Port 2222
           User root
           RequestTTY yes
-          RemoteCommand systemd-tty-ask-password-agent
       '';
       ".subversion/config".text = toINI {
         auth = {

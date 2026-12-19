@@ -72,6 +72,10 @@
           port = 2222;
           hostKeys = ["/etc/secrets/initrd/ssh_host_mldsa44_ed25519_key"];
           authorizedKeys = config.users.users.${user.username}.openssh.authorizedKeys.keys;
+          extraConfig = ''
+            DisableForwarding yes
+            ForceCommand /bin/systemd-tty-ask-password-agent --watch
+          '';
         };
       };
       systemd.network = {
