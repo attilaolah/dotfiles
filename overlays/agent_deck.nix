@@ -1,5 +1,5 @@
 final: prev: let
-  github-tags = ["asheshgoplani/agent-deck" "1.16.45"]; # extractVersion=^v(?<version>.*)$
+  github-tags = ["asheshgoplani/agent-deck" "1.16.46"]; # extractVersion=^v(?<version>.*)$
   hash-src = "sha256-m8+6sAz6WQD9srigh3bl1RJg4RsVq9NFRNCOmW48yWc=";
   hash-vendor = "sha256-S1WNs9anzzmGGMnlv8T98cB2CgTwQY+YmRWle/Js4NE=";
   version = builtins.elemAt github-tags 1;
