@@ -30,3 +30,10 @@ strata.home.dorn.haus {
 	import cloudflare_tls
 	reverse_proxy http://[::1]:34490
 }
+
+hermes.home.dorn.haus {
+	import cloudflare_tls
+	reverse_proxy http://[::1]:37117 {
+		header_up X-Hermes-Session-Token {file.{$CADDY_CREDENTIALS_DIRECTORY}/hermes-session-token}
+	}
+}
