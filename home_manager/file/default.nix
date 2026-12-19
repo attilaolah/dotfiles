@@ -15,6 +15,12 @@
       ".ssh/config".text = ''
         # Force GPG-agent's pinentry to use the current tmux pane.
         Match host * exec "gpg-connect-agent UPDATESTARTUPTTY /bye"
+
+        Host unlock-home
+          HostName 192.168.0.2
+          Port 2222
+          User root
+          RequestTTY yes
       '';
       ".subversion/config".text = toINI {
         auth = {

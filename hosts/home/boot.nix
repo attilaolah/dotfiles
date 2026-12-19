@@ -1,4 +1,9 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  user,
+  ...
+}: {
   boot = {
     plymouth.enable = true;
 
@@ -15,27 +20,25 @@
 
     supportedFilesystems = ["nfs"];
 
-    loader = {
-      grub = {
-        enable = true;
-        device = "nodev";
-        enableCryptodisk = true;
-        efiSupport = true;
+    loader.grub = {
+      enable = true;
+      device = "nodev";
+      enableCryptodisk = true;
+      efiSupport = true;
 
-        # Save EFI binary as EFI/BOOT/BOOTX64.EFI. This is not really
-        # necessary, but this way the system can boot even if NVRAM entries get
-        # wiped for whatever reason: just boot from removable device as usual.
-        efiInstallAsRemovable = true;
+      # Save EFI binary as EFI/BOOT/BOOTX64.EFI. This is not really
+      # necessary, but this way the system can boot even if NVRAM entries get
+      # wiped for whatever reason: just boot from removable device as usual.
+      efiInstallAsRemovable = true;
 
-        # Lately the initial ram disk has grown quite a bit.
-        # Maybe some kernel module that is included transitively is too big?
-        configurationLimit = 5;
+      # Lately the initial ram disk has grown quite a bit.
+      # Maybe some kernel module that is included transitively is too big?
+      configurationLimit = 5;
 
-        useOSProber = false;
-        extraEntries = ''
-          menuentry 'UEFI Firmware Settings' { fwsetup }
-        '';
-      };
+      useOSProber = false;
+      extraEntries = ''
+        menuentry 'UEFI Firmware Settings' { fwsetup }
+      '';
     };
 
     initrd = {
@@ -57,7 +60,31 @@
         crypta = luksDev 0; # 2T
         cryptb = luksDev 1; # 2T
       };
+      clevisLuksAskpass = {
+        enable = true;
+        useTang = true;
+      };
       services.lvm.enable = true;
+      network = {
+        flushBeforeStage2 = true;
+        ssh = {
+          enable = true;
+          port = 2222;
+          hostKeys = ["/etc/secrets/initrd/ssh_host_mldsa44_ed25519_key"];
+          authorizedKeys = config.users.users.${user.username}.openssh.authorizedKeys.keys;
+          extraConfig = ''
+            DisableForwarding yes
+            ForceCommand /bin/systemd-tty-ask-password-agent --watch
+          '';
+        };
+      };
+      systemd.network = {
+        enable = true;
+        networks."10-enp7s0" = {
+          matchConfig.Name = "enp7s0";
+          networkConfig.DHCP = "ipv4";
+        };
+      };
     };
     tmp = {
       useTmpfs = true;
