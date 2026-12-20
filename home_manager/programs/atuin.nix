@@ -12,7 +12,13 @@
       show_numeric_shortcuts = false;
       workspaces = true;
       sync.records = true;
-      output.enabled = true;
+      output = {
+        enabled = true;
+        command_filter = [
+          "^pwgen"
+          "^clan *vars *get"
+        ];
+      };
       stats = {
         common_subcommands = [
           "bun"
