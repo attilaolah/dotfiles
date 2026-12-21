@@ -1,7 +1,7 @@
 final: prev: let
   # The CLI is distributed only as release binaries.
   # Renovate reads this tuple and updates the version from the release channel.
-  coderabbit-cli = ["coderabbit-cli" "1.0.0"];
+  coderabbit-cli = ["coderabbit-cli" "1.20261221.1"];
   hash-src-aarch64-darwin = "sha256-0NE0F4bg/jAzxRJ0bMfZuU5cO98ZAjh9lQW6HbwQX6I=";
   hash-src-x86_64-linux = "sha256-XO9lpTxu+V+u8uL4xmfl3uWppfFcUhGra4r021QwXLc=";
   version = builtins.elemAt coderabbit-cli 1;
