@@ -14,12 +14,12 @@
       sync.records = true;
       output = {
         enabled = true;
-        # Simple addition to the default filters Atuin already provides.
-        # Regular expressions are deliberately kept over-zelous and simple.
-        command_filter = map (cmd: lib.concatStringsSep ".*" (map (part: "\\b${part}\\b") (builtins.split " " cmd))) [
+        # Simple addition to Atuin's default filters.
+        # Regular expressions are deliberately kept over-zealous and simple.
+        command_filter = map (cmd: "\\b${lib.concatStringsSep "\\b.*\\s+" (lib.splitString " " cmd)}\\b") [
           "clan vars get"
           "pwgen"
-          "sops (-d|(--?)decrypt)"
+          "sops (-d|(--)?decrypt)"
           "xkcdpass"
         ];
       };
