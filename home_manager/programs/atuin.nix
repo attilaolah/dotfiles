@@ -1,4 +1,4 @@
-{
+{lib, ...}: {
   programs.atuin = {
     enable = true;
     daemon.enable = true;
@@ -14,10 +14,13 @@
       sync.records = true;
       output = {
         enabled = true;
-        command_filter = [
-          "^clan *vars *get\\b"
-          "^pwgen\\b"
-          "^sops *(-d|(--)?decrypt)\\b"
+        # Simple addition to the default filters Atuin already provides.
+        # Regular expressions are deliberately kept over-zelous and simple.
+        command_filter = map (cmd: lib.concatStringsSep ".*" (map (part: "\\b${part}\\b") (builtins.split " " cmd))) [
+          "clan vars get"
+          "pwgen"
+          "sops (-d|(--?)decrypt)"
+          "xkcdpass"
         ];
       };
       stats = {
