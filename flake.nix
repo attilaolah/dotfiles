@@ -27,7 +27,7 @@
       };
     };
     mcp-nixos = {
-      url = "github:utensils/mcp-nixos/v3.1.2";
+      url = "github:utensils/mcp-nixos/v3.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nur-xddxdd = {
