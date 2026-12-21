@@ -1,4 +1,4 @@
-{
+{lib, ...}: {
   programs.atuin = {
     enable = true;
     daemon.enable = true;
@@ -12,7 +12,17 @@
       show_numeric_shortcuts = false;
       workspaces = true;
       sync.records = true;
-      output.enabled = true;
+      output = {
+        enabled = true;
+        # Simple addition to Atuin's default filters.
+        # Regular expressions are deliberately kept over-zealous and simple.
+        command_filter = map (cmd: "\\b${lib.concatStringsSep "\\b.*\\s+" (lib.splitString " " cmd)}\\b") [
+          "clan vars get"
+          "pwgen"
+          "sops (-d|(--)?decrypt)"
+          "xkcdpass"
+        ];
+      };
       stats = {
         common_subcommands = [
           "bun"
