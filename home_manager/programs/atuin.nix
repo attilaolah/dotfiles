@@ -15,9 +15,9 @@
       output = {
         enabled = true;
         command_filter = [
-          "^clan *vars *get"
-          "^pwgen"
-          "^sops *decrypt"
+          "^clan *vars *get\\b"
+          "^pwgen\\b"
+          "^sops *(-d|(--)?decrypt)\\b"
         ];
       };
       stats = {
