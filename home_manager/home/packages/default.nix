@@ -104,6 +104,7 @@
       llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.hermes-agent
       qwen-code
       rea
+      silverbullet
 
       # NodeJS
       bun
@@ -114,7 +115,6 @@
       # GUI apps available on both Linux and Darwin.
       darktable
       google-chrome
-      logseq
 
       (catppuccin.override {
         variant = "mocha";
