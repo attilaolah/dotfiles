@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   llm-agents,
@@ -135,7 +136,7 @@
         cudaSupport = pkgs.config.cudaSupport or false;
         metalSupport = pkgs.stdenv.hostPlatform.isDarwin;
       })
-      (import ./sops_restart.nix {inherit lib pkgs;})
+      (import ./sops_restart.nix {inherit config lib pkgs;})
 
       # Python + packages.
       # Keep the latest Python version with commonly used packages.
