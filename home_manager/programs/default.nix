@@ -15,7 +15,7 @@
       ./fish
       ./fzf.nix
       ./git.nix
-      ./gpg.nix
+      ./gpg
       ./mcp.nix
       ./neovim
       ./nix_index.nix
