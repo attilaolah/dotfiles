@@ -1,6 +1,7 @@
 {pkgs, ...}: {
   programs.gpg = {
     enable = true;
+    package = pkgs.gnupg_25_experimental;
     mutableKeys = false;
     mutableTrust = false;
     # NOTE: Rotating any of these keys requires a hash update.

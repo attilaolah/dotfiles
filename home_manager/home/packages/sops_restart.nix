@@ -6,7 +6,11 @@
 pkgs.writeShellApplication {
   name = "sops-restart";
   runtimeInputs = with pkgs;
-    [coreutils gnupg gnused]
+    [
+      coreutils
+      gnupg_25_experimental
+      gnused
+    ]
     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [systemd];
   text = ''
     gpg-connect-agent UPDATESTARTUPTTY /bye >/dev/null 2>/dev/null
