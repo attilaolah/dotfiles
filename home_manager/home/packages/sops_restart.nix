@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -7,8 +8,8 @@ pkgs.writeShellApplication {
   name = "sops-restart";
   runtimeInputs = with pkgs;
     [
+      config.programs.gpg.package
       coreutils
-      gnupg_25_experimental
       gnused
     ]
     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [systemd];

@@ -8,7 +8,10 @@
     defaultSopsFile = ../../secrets/contact.yaml;
     # These contact details are intentionally available without unlocking SOPS.
     defaultSecretsMountPoint = "${config.xdg.stateHome}/sops-nix/secrets.d";
-    gnupg.home = "${config.home.homeDirectory}/.gnupg";
+    gnupg = {
+      home = config.programs.gpg.homedir;
+      package = config.programs.gpg.package;
+    };
 
     # Expected key in secrets/contact.yaml:
     # contact:
