@@ -1,7 +1,7 @@
 final: prev: let
   github-tags = ["asheshgoplani/agent-deck" "1.16.48"]; # extractVersion=^v(?<version>.*)$
-  hash-src = "sha256-OjxunyXi7+yIzf4NehdImgqJiT+PjV6tBXbx7DbltKk=";
-  hash-vendor = "sha256-4/rlOh8+4XE/hCdAJp5BBWCH1w3bvD49LmcE2AiIKwk=";
+  hash-src = "sha256-j13/N5LOU6Dmu8Jrlgi3B9yA9epkNl0VoIKNKjIF47U=";
+  hash-vendor = "sha256-L+RZ9yCC8Bmhk82jErhaaa7gp4ZQNymfadEOn03hU7g=";
   version = builtins.elemAt github-tags 1;
 in {
   agent-deck = prev.buildGoLatestModule {
