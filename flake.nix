@@ -30,6 +30,13 @@
       url = "github:utensils/mcp-nixos/v3.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nur-attilaolah = {
+      url = "github:attilaolah/nur-packages";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
+    };
     nur-xddxdd = {
       url = "github:xddxdd/nur-packages";
       inputs = {
@@ -45,40 +52,13 @@
       url = "github:attilaolah/programmer-dvorak-compose/v1.4.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # mcp-atlassian: init at 0.24.8
-    nixpkgs-patch-pr-567590-1 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/efa73e59d58727ce3837e6422c3dd8466cac0b17.patch?full_index=1";
-      flake = false;
-    };
-    nixpkgs-patch-pr-567590-2 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/23fa5cc4af3b0465a38fa2be45bd28d113ac6b4e.patch?full_index=1";
-      flake = false;
-    };
-    nixpkgs-patch-pr-567590-3 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/361f014286defcf104a09ae0b51343ff62c2be26.patch?full_index=1";
-      flake = false;
-    };
-    nixpkgs-patch-pr-567590-4 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/b8a39d278df9a33644eb8a47aef61f2d9ff6eeae.patch?full_index=1";
-      flake = false;
-    };
-    nixpkgs-patch-pr-567590-5 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/c272a05ba83c93bf0c3e87c278d4f8cb62a19e73.patch?full_index=1";
-      flake = false;
-    };
-
-    # headroom: 0.44.0 -> 0.46.0
-    nixpkgs-patch-pr-600301-1 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/8c323ea69ec49d88e8b8b4b176e5a8fad4110ca4.patch?full_index=1";
-      flake = false;
-    };
   };
 
   outputs = {
     self,
     nixpkgs,
     nix-darwin,
+    nur-attilaolah,
     home-manager,
     flake-parts,
     opencode,
@@ -89,6 +69,7 @@
       overlays =
         [
           opencode.overlays.default
+          nur-attilaolah.overlays.default
           # Keep the upstream recursion workaround scoped to mcp-nixos until the fix is released:
           # https://github.com/utensils/mcp-nixos/commit/a0fb7ab7701d8aff179199536b7c2574ef05507a
           (final: prev:
