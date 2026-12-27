@@ -91,7 +91,7 @@
       inherit (nixpkgs) lib;
       overlays =
         [
-          inputs.llm-agents.overlays.shared-nixpkgs
+          llm-agents.overlays.shared-nixpkgs
           opencode.overlays.default
           # Keep the upstream recursion workaround scoped to mcp-nixos until the fix is released:
           # https://github.com/utensils/mcp-nixos/commit/a0fb7ab7701d8aff179199536b7c2574ef05507a
