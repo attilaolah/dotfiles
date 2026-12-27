@@ -1,23 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if git diff --quiet -- overlays flake.lock; then
-  echo 'No overlay hash or flake lock updates needed.'
+if git diff --quiet -- flake.lock; then
+  echo 'No flake lock updates needed.'
   exit 0
 fi
 
-message='chore(renovate): refresh overlay hashes and flake lock'
+message='chore(renovate): refresh flake lock'
 
 expected_head_oid="$(git rev-parse HEAD)"
 
+contents="$(base64 < flake.lock | tr -d '\n')"
 additions_json="$(
-  git diff --name-only -z -- overlays flake.lock |
-    while IFS= read -r -d '' path; do
-      contents="$(base64 < "${path}" | tr -d '\n')"
-      jq -n --arg path "${path}" --arg contents "${contents}" \
-        '{path: $path, contents: $contents}'
-    done |
-    jq -s .
+  jq -n --arg path 'flake.lock' --arg contents "${contents}" \
+    '[{path: $path, contents: $contents}]'
 )"
 
 # shellcheck disable=SC2016

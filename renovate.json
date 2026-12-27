@@ -45,28 +45,14 @@
       "currentValueTemplate": "{{major}}"
     },
     {
-      "description": "Update tuple-style GitHub dependencies under overlays/",
+      "description": "Update tuple-style git-refs dependencies under overlays/",
       "customType": "regex",
       "managerFilePatterns": [
         "/^overlays/.*\\.nix$/"
       ],
       "matchStrings": [
-        "(?<datasource>github-tags)\\s*=\\s*\\[\\s*\\\"(?<depName>[^\\\"]+)\\\"\\s+\\\"(?<currentValue>[^\\\"]+)\\\"\\s*\\]\\s*;(?:\\s*#\\s*extractVersion=(?<extractVersion>\\S+))?",
         "(?<datasource>git-refs)\\s*=\\s*\\[\\s*\\\"(?<depName>[^\\\"]+)\\\"\\s+\\\"(?<currentValue>[^\\\"]+)\\\"\\s+\\\"(?<currentDigest>[0-9a-f]{40})\\\"\\s*\\];"
-      ],
-      "versioningTemplate": "semver-coerced"
-    },
-    {
-      "description": "Update CodeRabbit CLI from its release channel",
-      "customType": "regex",
-      "managerFilePatterns": [
-        "/^overlays/coderabbit\\.nix$/"
-      ],
-      "matchStrings": [
-        "coderabbit-cli\\s*=\\s*\\[\\s*\\\"coderabbit-cli\\\"\\s+\\\"(?<currentValue>[^\\\"]+)\\\"\\s*\\]\\s*;"
-      ],
-      "datasourceTemplate": "custom.coderabbit-cli",
-      "depNameTemplate": "CodeRabbit CLI"
+      ]
     },
     {
       "description": "Update GitHub flake inputs pinned to tags",
@@ -94,10 +80,6 @@
     }
   ],
   "customDatasources": {
-    "coderabbit-cli": {
-      "defaultRegistryUrlTemplate": "https://cli.coderabbit.ai/releases/latest/VERSION",
-      "format": "plain"
-    },
     "nixpkgs-cuda-packages": {
       "defaultRegistryUrlTemplate": "https://raw.githubusercontent.com/NixOS/nixpkgs/nixos-unstable/pkgs/top-level/all-packages.nix",
       "format": "plain"
@@ -109,14 +91,6 @@
       "matchDepNames": ["python/cpython"],
       "matchUpdateTypes": ["patch", "pin"],
       "enabled": false
-    },
-    {
-      "description": "Keep llama.cpp updates in one rolling PR",
-      "matchDepNames": ["ggml-org/llama.cpp"],
-      "separateMajorMinor": false,
-      "separateMultipleMajor": false,
-      "groupName": "llama.cpp",
-      "branchTopic": "llama-cpp"
     },
     {
       "description": "Extract nixpkgs CUDA packages versions",
