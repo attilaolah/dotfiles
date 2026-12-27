@@ -383,11 +383,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798330825,
-        "narHash": "sha256-/aN+Zf4WF/IZ/4vdh4og9sSnq8XU+JqpeSXlAPTnYEg=",
+        "lastModified": 1798328492,
+        "narHash": "sha256-L1fFEbVdvH2fYwbYnw3kokB8YQuUZ/xHlh6egRmOICo=",
         "owner": "attilaolah",
         "repo": "nur-packages",
-        "rev": "3910cea31ddb9415d7e3c79785b430c76941ff809246fd21c6e45535d353383b",
+        "rev": "54c9f397a15a2d62d6f93547a29c5190c4f7f22aee1ff1534b5ae11319c65ad2",
         "type": "github"
       },
       "original": {
