@@ -81,6 +81,9 @@
     nix-darwin,
     home-manager,
     flake-parts,
+    # 3rd party overlays:
+    llm-agents,
+    mcp-nixos,
     opencode,
     ...
   } @ inputs:
@@ -88,11 +91,12 @@
       inherit (nixpkgs) lib;
       overlays =
         [
+          inputs.llm-agents.overlays.shared-nixpkgs
           opencode.overlays.default
           # Keep the upstream recursion workaround scoped to mcp-nixos until the fix is released:
           # https://github.com/utensils/mcp-nixos/commit/a0fb7ab7701d8aff179199536b7c2574ef05507a
           (final: prev:
-            inputs.mcp-nixos.overlays.default
+            mcp-nixos.overlays.default
             (final
               // {
                 python3Packages = final.python3Packages.overrideScope (_: pyPrev: {
