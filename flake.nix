@@ -53,18 +53,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # rea: fix skill generation with Node.js 24
-    nixpkgs-patch-pr-607619 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/607619.patch?full_index=1";
-      flake = false;
-    };
-
-    # devenv: fix build
-    nixpkgs-patch-pr-607650 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/607650.patch?full_index=1";
-      flake = false;
-    };
-
     # python3Packages.modal: 1.6.2 -> 1.7.1
     nixpkgs-patch-pr-607750-1 = {
       url = "https://github.com/NixOS/nixpkgs/commit/300fb7d880c24fe812c92f22243fc7a8da21eb17.patch?full_index=1";
@@ -72,12 +60,6 @@
     };
     nixpkgs-patch-pr-607750-2 = {
       url = "https://github.com/NixOS/nixpkgs/commit/1416b682e1f3b498bca895f3bb47768b4fd5f949.patch?full_index=1";
-      flake = false;
-    };
-
-    # onnxruntime: fix CUDA build
-    nixpkgs-patch-pr-608174 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/608174.patch?full_index=1";
       flake = false;
     };
   };
