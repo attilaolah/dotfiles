@@ -53,6 +53,19 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nixpkgs-patch-pr-607742-1 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/192ad8b98397e398f57bd60a173f4da060544bf0.patch?full_index=1";
+      flake = false;
+    };
+    nixpkgs-patch-pr-607742-2 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/43794b1e551d09c069b94d6cce4e80af0dbc63f5.patch?full_index=1";
+      flake = false;
+    };
+    nixpkgs-patch-pr-607742-3 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/0d33ca43f4e1d07a4f9d4988bffa8bbed54cee5a.patch?full_index=1";
+      flake = false;
+    };
+
     # python3Packages.modal: 1.6.2 -> 1.7.1
     nixpkgs-patch-pr-607750-1 = {
       url = "https://github.com/NixOS/nixpkgs/commit/300fb7d880c24fe812c92f22243fc7a8da21eb17.patch?full_index=1";

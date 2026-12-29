@@ -146,11 +146,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798560109,
-        "narHash": "sha256-ne9AGKDSeXO0wPx9gVxiqzxYqrwkGW2SnZK8N5KFZOU=",
+        "lastModified": 1798573129,
+        "narHash": "sha256-+akzL40jdH0rJhOE1eeWabsnyaHXvb7yHxktn0v2xb4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "0b8ed64e63c69c08426845e583ea89c4f117bb5f",
+        "rev": "20766afc95ef131102f8711d0f8f3b36afcb716d",
         "type": "github"
       },
       "original": {
@@ -171,11 +171,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798526466,
-        "narHash": "sha256-lQQpjU4GsiFj+jsCiTn3hmOQe3ViYuB/1702+7zBO0g=",
+        "lastModified": 1798580042,
+        "narHash": "sha256-rhwb+1Pg66e9mwq5Tif8jg+AFfj3B5CHPNWGaPVdeUw=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "22ff4c1823e70eab4fa84be7f6c0ad61d11d38ee",
+        "rev": "cbd339b987dfe005cc385a7d38a4d002b4a95433",
         "type": "github"
       },
       "original": {
@@ -340,6 +340,42 @@
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
         "type": "github"
+      }
+    },
+    "nixpkgs-patch-pr-607742-1": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-zdyN1SDQWKevHKPGZz0sgVWJWHA+hm7WFTTws1hjcp8=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/commit/192ad8b98397e398f57bd60a173f4da060544bf0.patch?full_index=1"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/commit/192ad8b98397e398f57bd60a173f4da060544bf0.patch?full_index=1"
+      }
+    },
+    "nixpkgs-patch-pr-607742-2": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-iLeG0U/f+N63zDDOsop9/ELghDDGHVpApLLNQLNWJcc=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/commit/43794b1e551d09c069b94d6cce4e80af0dbc63f5.patch?full_index=1"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/commit/43794b1e551d09c069b94d6cce4e80af0dbc63f5.patch?full_index=1"
+      }
+    },
+    "nixpkgs-patch-pr-607742-3": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-/SiFyHW09eOtXm1/tPYA9nv+bQ1RwQ/9Wi+bugbP6DA=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/commit/0d33ca43f4e1d07a4f9d4988bffa8bbed54cee5a.patch?full_index=1"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/commit/0d33ca43f4e1d07a4f9d4988bffa8bbed54cee5a.patch?full_index=1"
       }
     },
     "nixpkgs-patch-pr-607750-1": {
@@ -533,6 +569,9 @@
         "mcp-nixos": "mcp-nixos",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-patch-pr-607742-1": "nixpkgs-patch-pr-607742-1",
+        "nixpkgs-patch-pr-607742-2": "nixpkgs-patch-pr-607742-2",
+        "nixpkgs-patch-pr-607742-3": "nixpkgs-patch-pr-607742-3",
         "nixpkgs-patch-pr-607750-1": "nixpkgs-patch-pr-607750-1",
         "nixpkgs-patch-pr-607750-2": "nixpkgs-patch-pr-607750-2",
         "nixpkgs-patch-pr-609028": "nixpkgs-patch-pr-609028",
