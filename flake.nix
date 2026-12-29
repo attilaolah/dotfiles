@@ -77,7 +77,7 @@
 
     # onnxruntime: fix CUDA build
     nixpkgs-patch-pr-608174 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/8c27e0dcc9efbec63e7358118bbfd12ed0d7ef34.patch?full_index=1";
+      url = "https://github.com/NixOS/nixpkgs/pull/608174.patch?full_index=1";
       flake = false;
     };
   };
