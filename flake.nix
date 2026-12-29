@@ -62,6 +62,12 @@
       url = "https://github.com/NixOS/nixpkgs/commit/1416b682e1f3b498bca895f3bb47768b4fd5f949.patch?full_index=1";
       flake = false;
     };
+
+    # headroom: set dontCheckPythonMetadata = true
+    nixpkgs-patch-pr-609028 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/609028.patch?full_index=1";
+      flake = false;
+    };
   };
 
   outputs = {
