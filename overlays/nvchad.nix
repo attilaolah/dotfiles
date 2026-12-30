@@ -1,42 +1,9 @@
-final: prev: let
-  inherit (builtins) elemAt;
-
-  git-refs = ["https://github.com/NvChad/NvChad.git" "v2.5" "87d6a41ec07ab995de912a892749b6b4805ad2b3"];
-  hash-src = "sha256-QR4qmJLisyIr4I40vTXWfQQZhKrzwNxb0A+u2/GHDbk=";
-
-  rev = elemAt git-refs 2;
-  gitHubRepo = prev.lib.splitString "/" (prev.lib.removeSuffix ".git" (prev.lib.removePrefix "https://github.com/" (elemAt git-refs 0)));
-
-  nvchad = prev.vimUtils.buildVimPlugin {
-    pname = "nvchad";
-    version = "${prev.lib.removePrefix "v" (elemAt git-refs 1)}-unstable+rev=${builtins.substring 0 7 rev}";
-    # NvChad requires its user-supplied `chadrc` during module loading, so the generic isolated Neovim require check
-    # cannot exercise this plugin.
-    doCheck = false;
-    src = prev.fetchFromGitHub {
-      inherit rev;
-      owner = elemAt gitHubRepo 0;
-      repo = elemAt gitHubRepo 1;
-      hash = hash-src;
-    };
-    dependencies = with prev.vimPlugins; [
-      gitsigns-nvim
-      luasnip
-      mason-nvim
-      nvim-cmp
-      nvim-lspconfig
-      telescope-nvim
-      nvim-treesitter
-      nvchad-ui
-    ];
-    patches = [
-      ./nvchad/treesitter_autostart.patch
-    ];
-  };
-in {
+final: prev: {
   vimPlugins =
     prev.vimPlugins
     // {
-      nvchad = nvchad;
+      nvchad = prev.vimPlugins.nvchad.overrideAttrs {
+        patches = [./nvchad/treesitter_autostart.patch];
+      };
     };
 }
