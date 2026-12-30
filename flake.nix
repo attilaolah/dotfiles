@@ -44,10 +44,6 @@
         flake-parts.follows = "flake-parts";
       };
     };
-    opencode = {
-      url = "github:anomalyco/opencode/v2.6.4";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     programmer-dvorak-compose = {
       url = "github:attilaolah/programmer-dvorak-compose/v1.4.2";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -100,7 +96,6 @@
     llm-agents,
     mcp-nixos,
     nur-attilaolah,
-    opencode,
     ...
   } @ inputs:
     flake-parts.lib.mkFlake {inherit inputs;} ({withSystem, ...}: let
@@ -109,7 +104,6 @@
         [
           nur-attilaolah.overlays.default
           llm-agents.overlays.shared-nixpkgs
-          opencode.overlays.default
           # Keep the upstream recursion workaround scoped to mcp-nixos until the fix is released:
           # https://github.com/utensils/mcp-nixos/commit/a0fb7ab7701d8aff179199536b7c2574ef05507a
           (final: prev:
@@ -121,9 +115,6 @@
                 });
               })
             prev)
-          # Fix OpenCode build error:
-          # Cannot find module '../../../script/native-arch' from '/build/source/packages/cli/script/build.ts'
-          (final: prev: {opencode = prev.opencode.overrideAttrs (_: {src = opencode;});})
         ]
         ++ lib.mapAttrsToList
         (name: _: import (./overlays + "/${name}"))
