@@ -45,16 +45,6 @@
       "currentValueTemplate": "{{major}}"
     },
     {
-      "description": "Update tuple-style git-refs dependencies under overlays/",
-      "customType": "regex",
-      "managerFilePatterns": [
-        "/^overlays/.*\\.nix$/"
-      ],
-      "matchStrings": [
-        "(?<datasource>git-refs)\\s*=\\s*\\[\\s*\\\"(?<depName>[^\\\"]+)\\\"\\s+\\\"(?<currentValue>[^\\\"]+)\\\"\\s+\\\"(?<currentDigest>[0-9a-f]{40})\\\"\\s*\\];"
-      ]
-    },
-    {
       "description": "Update GitHub flake inputs pinned to tags",
       "customType": "regex",
       "managerFilePatterns": [
