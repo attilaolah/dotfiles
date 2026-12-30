@@ -30,6 +30,13 @@
       url = "github:utensils/mcp-nixos/v3.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nur-attilaolah = {
+      url = "github:attilaolah/nur-packages";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
+    };
     nur-xddxdd = {
       url = "github:xddxdd/nur-packages";
       inputs = {
@@ -46,31 +53,32 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # mcp-atlassian: init at 0.24.8
-    nixpkgs-patch-pr-567590-1 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/efa73e59d58727ce3837e6422c3dd8466cac0b17.patch?full_index=1";
+    nixpkgs-patch-pr-607742-1 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/192ad8b98397e398f57bd60a173f4da060544bf0.patch?full_index=1";
       flake = false;
     };
-    nixpkgs-patch-pr-567590-2 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/23fa5cc4af3b0465a38fa2be45bd28d113ac6b4e.patch?full_index=1";
+    nixpkgs-patch-pr-607742-2 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/43794b1e551d09c069b94d6cce4e80af0dbc63f5.patch?full_index=1";
       flake = false;
     };
-    nixpkgs-patch-pr-567590-3 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/361f014286defcf104a09ae0b51343ff62c2be26.patch?full_index=1";
-      flake = false;
-    };
-    nixpkgs-patch-pr-567590-4 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/b8a39d278df9a33644eb8a47aef61f2d9ff6eeae.patch?full_index=1";
-      flake = false;
-    };
-    nixpkgs-patch-pr-567590-5 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/c272a05ba83c93bf0c3e87c278d4f8cb62a19e73.patch?full_index=1";
+    nixpkgs-patch-pr-607742-3 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/0d33ca43f4e1d07a4f9d4988bffa8bbed54cee5a.patch?full_index=1";
       flake = false;
     };
 
-    # headroom: 0.44.0 -> 0.46.0
-    nixpkgs-patch-pr-600301-1 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/8c323ea69ec49d88e8b8b4b176e5a8fad4110ca4.patch?full_index=1";
+    # python3Packages.modal: 1.6.2 -> 1.7.1
+    nixpkgs-patch-pr-607750-1 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/300fb7d880c24fe812c92f22243fc7a8da21eb17.patch?full_index=1";
+      flake = false;
+    };
+    nixpkgs-patch-pr-607750-2 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/1416b682e1f3b498bca895f3bb47768b4fd5f949.patch?full_index=1";
+      flake = false;
+    };
+
+    # headroom: set dontCheckPythonMetadata = true
+    nixpkgs-patch-pr-609028 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/609028.patch?full_index=1";
       flake = false;
     };
   };
@@ -84,6 +92,7 @@
     # 3rd party overlays:
     llm-agents,
     mcp-nixos,
+    nur-attilaolah,
     opencode,
     ...
   } @ inputs:
@@ -91,6 +100,7 @@
       inherit (nixpkgs) lib;
       overlays =
         [
+          nur-attilaolah.overlays.default
           llm-agents.overlays.shared-nixpkgs
           opencode.overlays.default
           # Keep the upstream recursion workaround scoped to mcp-nixos until the fix is released:

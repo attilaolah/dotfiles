@@ -101,7 +101,7 @@
       coderabbit
       ctx7
       headroom
-      pkgs.llm-agents.hermes-agent
+      hermes-agent
       qwen-code
       rea
       silverbullet
