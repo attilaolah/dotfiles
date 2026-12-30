@@ -27,7 +27,7 @@
       };
     };
     mcp-nixos = {
-      url = "github:utensils/mcp-nixos/v3.2.0";
+      url = "github:utensils/mcp-nixos/v3.2.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nur-attilaolah = {
@@ -104,17 +104,7 @@
         [
           nur-attilaolah.overlays.default
           llm-agents.overlays.shared-nixpkgs
-          # Keep the upstream recursion workaround scoped to mcp-nixos until the fix is released:
-          # https://github.com/utensils/mcp-nixos/commit/a0fb7ab7701d8aff179199536b7c2574ef05507a
-          (final: prev:
-            mcp-nixos.overlays.default
-            (final
-              // {
-                python3Packages = final.python3Packages.overrideScope (_: pyPrev: {
-                  mcp-types = pyPrev.mcp-types.overridePythonAttrs (_: {version = pyPrev.mcp.version;});
-                });
-              })
-            prev)
+          mcp-nixos.overlays.default
         ]
         ++ lib.mapAttrsToList
         (name: _: import (./overlays + "/${name}"))
