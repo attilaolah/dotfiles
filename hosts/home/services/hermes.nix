@@ -1,11 +1,8 @@
 {
   lib,
-  llm-agents,
   pkgs,
-  system,
   ...
 }: let
-  hermes = llm-agents.packages.${system}.hermes-agent;
   port = toString 37117; # port-for hermes
   host = "hermes.home.dorn.haus";
 
@@ -72,7 +69,7 @@ in {
         git
         gnugrep
         gnused
-        hermes
+        hermes-agent
         jq
         ripgrep
       ];
@@ -104,7 +101,7 @@ in {
         WorkingDirectory = workspace;
 
         ExecStart = lib.escapeShellArgs [
-          (lib.getExe hermes)
+          (lib.getExe pkgs.hermes-agent)
           "gateway"
           "run"
           "--replace"
