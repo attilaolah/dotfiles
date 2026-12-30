@@ -53,6 +53,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # gfxstream: fix build on Darwin
+    nixpkgs-patch-pr-607718-1 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/4e7604256f346c5a5a8e9f95880cb50ddf7b5226.patch?full_index=1";
+      flake = false;
+    };
+
+    # microsoft-gsl: 4.2.2 -> 5.0.1, fix build with clang
     nixpkgs-patch-pr-607742-1 = {
       url = "https://github.com/NixOS/nixpkgs/commit/192ad8b98397e398f57bd60a173f4da060544bf0.patch?full_index=1";
       flake = false;
