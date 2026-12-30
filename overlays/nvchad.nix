@@ -2,7 +2,7 @@ final: prev: let
   inherit (builtins) elemAt;
 
   git-refs = ["https://github.com/NvChad/NvChad.git" "v2.5" "0805d9bd5aec61ce568dc39025464180bb71affe"];
-  hash-src = "sha256-QR4qmJLisyIr4I40vTXWfQQZhKrzwNxb0A+u2/GHDbk=";
+  hash-src = "sha256-Ja+6mzIFyjG31F9WHNaQ6dBWWm32AolcGQl4PcjVfUY=";
 
   rev = elemAt git-refs 2;
   gitHubRepo = prev.lib.splitString "/" (prev.lib.removeSuffix ".git" (prev.lib.removePrefix "https://github.com/" (elemAt git-refs 0)));
