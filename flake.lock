@@ -509,27 +509,6 @@
         "type": "github"
       }
     },
-    "opencode": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797589662,
-        "narHash": "sha256-ZEY9ArUsUh+R+3W0oa65towQKpy74sgEuyYpKpNsfmc=",
-        "owner": "anomalyco",
-        "repo": "opencode",
-        "rev": "a448ad5c1c124f63b3395a2099a9f19269282247",
-        "type": "github"
-      },
-      "original": {
-        "owner": "anomalyco",
-        "ref": "v2.6.4",
-        "repo": "opencode",
-        "type": "github"
-      }
-    },
     "pre-commit-hooks-nix": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -591,7 +570,6 @@
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nur-attilaolah": "nur-attilaolah",
         "nur-xddxdd": "nur-xddxdd",
-        "opencode": "opencode",
         "programmer-dvorak-compose": "programmer-dvorak-compose",
         "sops-nix": "sops-nix"
       }

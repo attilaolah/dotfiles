@@ -11,7 +11,6 @@ in {
   programs.opencode = {
     enable = true;
     enableMcpIntegration = true;
-    package = pkgs.opencode;
     cli = {
       tabs.mode = "off";
       theme.name = "catppuccin";
