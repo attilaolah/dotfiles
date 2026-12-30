@@ -28,4 +28,5 @@ jobs:
           experimental-features = nix-command flakes
 
     - name: Check Nix flake
-      run: nix flake check
+      # Use nixVersions.git until mainline Nix releases support SHA-256 Git flake inputs.
+      run: nix run nixpkgs#nixVersions.git -- flake check

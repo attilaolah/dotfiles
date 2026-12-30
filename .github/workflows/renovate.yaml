@@ -31,7 +31,8 @@ jobs:
           experimental-features = nix-command flakes
 
     - name: Refresh flake lock
-      run: nix flake lock
+      # Use nixVersions.git until mainline Nix releases support SHA-256 Git flake inputs.
+      run: nix run nixpkgs#nixVersions.git -- flake lock
 
     - name: Commit flake lock update via GitHub API (GitHub-signed)
       env:
