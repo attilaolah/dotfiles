@@ -1,7 +1,7 @@
 final: prev: let
   inherit (builtins) elemAt;
 
-  git-refs = ["https://github.com/NvChad/NvChad.git" "v2.5" "87d6a41ec07ab995de912a892749b6b4805ad2b3"];
+  git-refs = ["https://github.com/NvChad/NvChad.git" "v2.5" "0805d9bd5aec61ce568dc39025464180bb71affe"];
   hash-src = "sha256-QR4qmJLisyIr4I40vTXWfQQZhKrzwNxb0A+u2/GHDbk=";
 
   rev = elemAt git-refs 2;
