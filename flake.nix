@@ -11,7 +11,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
-      url = "github:nix-community/home-manager";
+      # Pin to fork until https://github.com/nix-community/home-manager/pull/10387 is merged.
+      url = "github:attilaolah/home-manager/gpg-agent-gnupg-2.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {

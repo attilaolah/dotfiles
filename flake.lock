@@ -146,15 +146,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798619891,
-        "narHash": "sha256-IizZdE5OPn1KCzyF2jpaGKqyQOIrEnoJJxgxK4JD1X0=",
-        "owner": "nix-community",
+        "lastModified": 1798815274,
+        "narHash": "sha256-m+SpIGO2GCWF0cDdz4iggnTkigZZ+LZxUhMUTIQa2Nw=",
+        "owner": "attilaolah",
         "repo": "home-manager",
-        "rev": "aaa657384d20b27b73f9303f87eebc898d41034c",
+        "rev": "67f3e00c0c65894a9bb9d5eae0a512630254f636",
         "type": "github"
       },
       "original": {
-        "owner": "nix-community",
+        "owner": "attilaolah",
+        "ref": "gpg-agent-gnupg-2.5",
         "repo": "home-manager",
         "type": "github"
       }
