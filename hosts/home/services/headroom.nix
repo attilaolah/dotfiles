@@ -26,6 +26,8 @@ in {
       };
       HEADROOM_TELEMETRY = "on";
       HEADROOM_WORKSPACE_DIR = dir;
+      # Allow requests proxied by Caddy under the internal domain.
+      HEADROOM_WS_ORIGINS = "https://headroom.home.dorn.haus";
     };
     serviceConfig = {
       DynamicUser = true;
