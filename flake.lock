@@ -403,6 +403,18 @@
         "url": "https://github.com/NixOS/nixpkgs/commit/300fb7d880c24fe812c92f22243fc7a8da21eb17.patch?full_index=1"
       }
     },
+    "nixpkgs-patch-pr-609804": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-qy0XnDbm6Odfz6wq07HnvBk8HV0P6LDyuctjZ6WiuqI=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/commit/1ecfaea2ac08f45409842e0ef978e79943bc255d.patch?full_index=1"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/commit/1ecfaea2ac08f45409842e0ef978e79943bc255d.patch?full_index=1"
+      }
+    },
     "nixpkgs-patch-pr-609985": {
       "flake": false,
       "locked": {
@@ -609,6 +621,7 @@
         "nixpkgs-patch-pr-607742-2": "nixpkgs-patch-pr-607742-2",
         "nixpkgs-patch-pr-607742-3": "nixpkgs-patch-pr-607742-3",
         "nixpkgs-patch-pr-607750": "nixpkgs-patch-pr-607750",
+        "nixpkgs-patch-pr-609804": "nixpkgs-patch-pr-609804",
         "nixpkgs-patch-pr-609985": "nixpkgs-patch-pr-609985",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nur-attilaolah": "nur-attilaolah",
