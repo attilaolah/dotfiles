@@ -9,23 +9,15 @@ pkgs.writeShellApplication {
   runtimeInputs = with pkgs;
     [
       config.programs.gpg.package
-      coreutils
-      gnused
+      sops
     ]
-    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [systemd];
+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [systemd]
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [coreutils];
   text = ''
     gpg-connect-agent UPDATESTARTUPTTY /bye >/dev/null 2>/dev/null
 
-    key="$(
-      gpg --list-secret-keys --with-colons 2>/dev/null |
-      sed -n 's/^sec:[^:]*:[^:]*:[^:]*:\([^:]*\):.*/\1/p' |
-      head -n1
-    )"
-
-    if [ -n "$key" ]; then
-      printf '%s\n' sops-restart |
-        gpg --local-user "$key" --armor --sign --output /dev/null >/dev/null 2>/dev/null
-    fi
+    SOPS_GPG_EXEC=${lib.escapeShellArg (lib.getExe' config.programs.gpg.package "gpg")} \
+      sops -d ${lib.escapeShellArg "${config.sops.defaultSopsFile}"} >/dev/null
 
     ${
       if pkgs.stdenv.hostPlatform.isDarwin
