@@ -71,18 +71,14 @@
     };
 
     # python3Packages.modal: 1.6.2 -> 1.7.1
-    nixpkgs-patch-pr-607750-1 = {
+    nixpkgs-patch-pr-607750 = {
       url = "https://github.com/NixOS/nixpkgs/commit/300fb7d880c24fe812c92f22243fc7a8da21eb17.patch?full_index=1";
       flake = false;
     };
-    nixpkgs-patch-pr-607750-2 = {
-      url = "https://github.com/NixOS/nixpkgs/commit/1416b682e1f3b498bca895f3bb47768b4fd5f949.patch?full_index=1";
-      flake = false;
-    };
 
-    # headroom: set dontCheckPythonMetadata = true
-    nixpkgs-patch-pr-609028 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/609028.patch?full_index=1";
+    # python3Packages.fastmcp: disable broken test on Darwin
+    nixpkgs-patch-pr-609804 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/1ecfaea2ac08f45409842e0ef978e79943bc255d.patch?full_index=1";
       flake = false;
     };
 

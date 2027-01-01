@@ -1,5 +1,6 @@
 .claude
 .codex
 .direnv
+.env.local
 result
 result-*
