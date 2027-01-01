@@ -84,6 +84,12 @@
       url = "https://github.com/NixOS/nixpkgs/pull/609028.patch?full_index=1";
       flake = false;
     };
+
+    # headroom: 0.46.0 -> 0.47.0
+    nixpkgs-patch-pr-609985 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/ddf066fa5932ae9a2e2d16746b489857ee477219.patch?full_index=1";
+      flake = false;
+    };
   };
 
   outputs = {
