@@ -28,7 +28,7 @@
       };
     };
     mcp-nixos = {
-      url = "github:utensils/mcp-nixos/v3.2.4";
+      url = "github:utensils/mcp-nixos/v3.2.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nur-attilaolah = {

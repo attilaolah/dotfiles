@@ -194,16 +194,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798762524,
-        "narHash": "sha256-XmQ8uXNHuLmF938BPTQWpiCFqpUGRU/QGE/8xDYog0U=",
+        "lastModified": 1798839778,
+        "narHash": "sha256-BG+TqGo3BOGtP4AaA4nQCFXP0zjVoTBaLzAl9cPu188=",
         "owner": "utensils",
         "repo": "mcp-nixos",
-        "rev": "6f45aa673925dcb4a2d77652efebd96b54e69e5a",
+        "rev": "76066fdae89e2fc85c795fc97267f764cb86daa8",
         "type": "github"
       },
       "original": {
         "owner": "utensils",
-        "ref": "v3.2.4",
+        "ref": "v3.2.5",
         "repo": "mcp-nixos",
         "type": "github"
       }
