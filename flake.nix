@@ -11,8 +11,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
-      # Pin to fork until https://github.com/nix-community/home-manager/pull/10387 is merged.
-      url = "github:attilaolah/home-manager/gpg-agent-gnupg-2.5";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
@@ -48,6 +47,34 @@
     programmer-dvorak-compose = {
       url = "github:attilaolah/programmer-dvorak-compose/v1.4.2";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # mcp-atlassian and its Python dependencies
+    nixpkgs-patch-pr-567590-1 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/0ddcd3551ef4a0a8b15a5a33812f84edb937e686.patch?full_index=1";
+      flake = false;
+    };
+    nixpkgs-patch-pr-567590-2 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/173a72d5ae097ab2fa3093e39698167723516dc2.patch?full_index=1";
+      flake = false;
+    };
+    nixpkgs-patch-pr-567590-3 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/098773d83af20d256514af5c70430a3e9a14b7fe.patch?full_index=1";
+      flake = false;
+    };
+    nixpkgs-patch-pr-567590-4 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/620c978436c30207e9208ce2d38e6855fbd6f6fd.patch?full_index=1";
+      flake = false;
+    };
+    nixpkgs-patch-pr-567590-5 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/8e6fcb3334edf8ddfb9b09dcbec67d24d4dc44f9.patch?full_index=1";
+      flake = false;
+    };
+
+    # python3Packages.qrcode: 8.2 -> 8.3.1
+    nixpkgs-patch-pr-607676-1 = {
+      url = "https://github.com/NixOS/nixpkgs/commit/edd8aae09a6eda4a3b9dab11f58bc9801e043517.patch?full_index=1";
+      flake = false;
     };
 
     # gfxstream: fix build on Darwin
